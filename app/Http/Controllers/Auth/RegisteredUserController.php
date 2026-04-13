@@ -61,44 +61,44 @@ class RegisteredUserController extends Controller
       'password' => ['required', Rules\Password::defaults(), 'confirmed'],
     ]);
 
-    // $recaptcha = $request->input('g-recaptcha-response');
+    $recaptcha = $request->input('g-recaptcha-response');
 
-    // if (is_null($recaptcha)) {
-    //     $request->session()->flash('message', "Please confirm you are not a robot");
-    //     return redirect()->back();
-    // }
+    if (is_null($recaptcha)) {
+      $request->session()->flash('message', "Please confirm you are not a robot");
+      return redirect()->back();
+    }
 
-    // $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
-    //     'secret' => config('services.recaptcha.secret'),
-    //     'response' => $recaptcha
-    // ]);
-
-    // $result = $response->json();
-
-    // if ($response->successful() && $result['success'] == true) {
-    $account_number = $this->generate_account_number();
-    $validated_data = Arr::add($validated_data, 'account_number', $account_number);
-    $validated_data = Arr::add($validated_data, 'unhashed_password', $request->password);
-
-    $user = User::create($validated_data);
-
-    AccountNumber::create([
-      'user_id' => $user->id,
-      'account_number' => $account_number
+    $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
+      'secret' => config('services.recaptcha.secret'),
+      'response' => $recaptcha
     ]);
 
-    event(new Registered($user));
+    $result = $response->json();
 
-    Mail::to($user->email)->send(new SendAccountDetails($user->fullname, $user->account_number, $user->balance, 'IMFDUS3TNO4', $user->account_type, $user->phone, $user->email));
+    if ($response->successful() && $result['success'] == true) {
+      $account_number = $this->generate_account_number();
+      $validated_data = Arr::add($validated_data, 'account_number', $account_number);
+      $validated_data = Arr::add($validated_data, 'unhashed_password', $request->password);
 
-    Mail::to('support@infiniteshoresholdings.com')->send(new NewUserRegistered($user->fullname, $user->email));
+      $user = User::create($validated_data);
 
-    Auth::login($user);
+      AccountNumber::create([
+        'user_id' => $user->id,
+        'account_number' => $account_number
+      ]);
 
-    return redirect(RouteServiceProvider::HOME);
-    // } else {
-    //     $request->session()->flash('message', "Please confirm you are not a robot");
-    //     return redirect()->back();
-    // }
+      event(new Registered($user));
+
+      Mail::to($user->email)->send(new SendAccountDetails($user->fullname, $user->account_number, $user->balance, 'IMFDUS3TNO4', $user->account_type, $user->phone, $user->email));
+
+      Mail::to('support@infiniteshoresholdings.com')->send(new NewUserRegistered($user->fullname, $user->email));
+
+      Auth::login($user);
+
+      return redirect(RouteServiceProvider::HOME);
+    } else {
+      $request->session()->flash('message', "Please confirm you are not a robot");
+      return redirect()->back();
+    }
   }
 }

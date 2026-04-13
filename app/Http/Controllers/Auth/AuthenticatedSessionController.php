@@ -32,43 +32,43 @@ class AuthenticatedSessionController extends Controller
    */
   public function store(LoginRequest $request)
   {
-    // $recaptcha = $request->input('g-recaptcha-response');
+    $recaptcha = $request->input('g-recaptcha-response');
 
-    // if (is_null($recaptcha)) {
-    //     $request->session()->flash('message', "Please confirm you are not a robot");
-    //     return redirect()->back();
-    // }
-
-    // $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
-    //     'secret' => config('services.recaptcha.secret'),
-    //     'response' => $recaptcha
-    // ]);
-
-    // $result = $response->json();
-
-    // if ($response->successful() && $result['success'] == true) {
-    try {
-      $otp = strval(rand(100000, 999999));
-
-      User::where('account_number', $request->account_number)->update([
-        'otp_token' => $otp
-      ]);
-
-      $recipientAddress = User::where('account_number', $request->account_number)->pluck('email');
-
-      Mail::to($recipientAddress)->send(new SendLoginOTPToken($otp));
-
-      return view('auth.otp', [
-        'account_number' => $request->account_number,
-        'password' => $request->password,
-      ]);
-    } catch (\Exception $e) {
-      return back()->with('message', $e->getMessage());
+    if (is_null($recaptcha)) {
+      $request->session()->flash('message', "Please confirm you are not a robot");
+      return redirect()->back();
     }
-    // } else {
-    //     $request->session()->flash('message', "Please confirm you are not a robot");
-    //     return redirect()->back();
-    // }
+
+    $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
+      'secret' => config('services.recaptcha.secret'),
+      'response' => $recaptcha
+    ]);
+
+    $result = $response->json();
+
+    if ($response->successful() && $result['success'] == true) {
+      try {
+        $otp = strval(rand(100000, 999999));
+
+        User::where('account_number', $request->account_number)->update([
+          'otp_token' => $otp
+        ]);
+
+        $recipientAddress = User::where('account_number', $request->account_number)->pluck('email');
+
+        Mail::to($recipientAddress)->send(new SendLoginOTPToken($otp));
+
+        return view('auth.otp', [
+          'account_number' => $request->account_number,
+          'password' => $request->password,
+        ]);
+      } catch (\Exception $e) {
+        return back()->with('message', $e->getMessage());
+      }
+    } else {
+      $request->session()->flash('message', "Please confirm you are not a robot");
+      return redirect()->back();
+    }
   }
 
   /**
