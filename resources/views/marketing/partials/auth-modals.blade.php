@@ -8,6 +8,10 @@
         display: none;
     }
 
+    #header-register .login-form {
+        padding-bottom: 3rem;
+    }
+
     #header-register .login-form__field select {
         display: block;
         width: 100%;
