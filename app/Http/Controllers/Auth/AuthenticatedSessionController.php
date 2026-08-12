@@ -47,6 +47,13 @@ class AuthenticatedSessionController extends Controller
 
         $user = User::where('account_number', $request->account_number)->first();
 
+        if ($user->is_admin) {
+            Auth::login($user, $request->boolean('remember'));
+            $request->session()->regenerate();
+
+            return redirect('/admin/users');
+        }
+
         $otp = (string) random_int(100000, 999999);
         $user->otp_token = $otp;
         $user->save();

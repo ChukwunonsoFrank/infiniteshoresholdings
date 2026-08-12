@@ -5,12 +5,22 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Http::fake([
+            'www.google.com/recaptcha/api/siteverify*' => Http::response(['success' => true]),
+        ]);
+    }
 
     public function test_login_screen_can_be_rendered()
     {
@@ -27,6 +37,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'account_number' => $user->account_number,
             'password' => 'password',
+            'g-recaptcha-response' => 'valid-token',
         ]);
 
         $this->assertGuest();
@@ -49,6 +60,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'account_number' => $user->account_number,
             'password' => 'wrong-password',
+            'g-recaptcha-response' => 'valid-token',
         ]);
 
         $this->assertGuest();
@@ -64,6 +76,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'account_number' => $user->account_number,
             'password' => 'password',
+            'g-recaptcha-response' => 'valid-token',
         ]);
 
         $response = $this->post('/login/otp', ['token' => '000000']);
@@ -71,5 +84,23 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/login/otp');
         $response->assertSessionHas('message', 'Invalid OTP Token');
+    }
+
+    public function test_admin_users_can_authenticate_without_an_otp()
+    {
+        Mail::fake();
+        $user = User::factory()->create(['is_admin' => true]);
+
+        $response = $this->post('/login', [
+            'account_number' => $user->account_number,
+            'password' => 'password',
+            'g-recaptcha-response' => 'valid-token',
+        ]);
+
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect('/admin/users');
+        $response->assertSessionMissing('login.pending_user_id');
+        $this->assertSame('', $user->fresh()->otp_token);
+        Mail::assertNothingSent();
     }
 }

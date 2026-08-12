@@ -210,7 +210,7 @@ body, table, td, p, a, li, blockquote {
 								<table cellpadding="0" cellspacing="0" border="0" align="center" role="presentation">
 								<tr>
 									<td align="left">
-										<img src="https://infiniteshoresholdings.com/assets/img/logo-1.png" alt="Logo" class="LuminAccess-Logo" width="120">
+										<img src="https://infiniteshoresholdings.co/assets/img/logo-1.png" alt="Logo" class="LuminAccess-Logo" width="120">
 									</td>
 								</tr>
 								</table>
@@ -258,7 +258,7 @@ body, table, td, p, a, li, blockquote {
 		</tr>
 		</tbody>
 		</table>
-        
+
         <table cellpadding="0" cellspacing="0" border="0" align="center" width="640" style="width: 640px; min-width: 640px;" role="presentation" bgcolor="#FFFFFF">
 		<tbody>
 		<tr>
