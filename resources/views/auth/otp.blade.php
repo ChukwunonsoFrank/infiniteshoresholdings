@@ -1,36 +1,26 @@
-<x-marketing>
-    <!-- Start Sign In Area -->
-    <section class="sign-in-area ptb-100">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="sign-in-image"></div>
-                </div>
+@include('auth.partials.marketing-card-styles')
 
-                <div class="col-lg-6">
-                    <div class="sign-in-form">
-                        <h2>Enter OTP Token</h2>
-                        <p class="mb-4">An OTP token has been sent to your email. Input the token to complete the login process.</p>
-                        <form method="POST" action="{{ route('login.otp.verify') }}">
-                            @csrf
-                            @if (session('message'))
-                                <div class="alert alert-danger show" role="alert">
-                                    {{ session('message') }}
-                                </div>
-                            @endif
-                            <input type="hidden" name="account_number" value="{{ $account_number }}">
-                            <input type="hidden" name="password" value="{{ $password }}">
-                            <div class="form-group">
-                                <label>OTP Token</label>
-                                <input type="text" class="form-control" name="token" required>
-                            </div>
+<section class="guest-flow-page" aria-labelledby="login-otp-title">
+    <div class="guest-flow-card">
+        <h1 id="login-otp-title">Enter your verification code</h1>
+        <p>We sent a one-time code to your email address. Enter the code below to securely complete your login.</p>
 
-                            <button type="submit" class="default-btn">Sign in</button>
-                        </form>
-                    </div>
-                </div>
+        @if(session('message'))
+            <div class="guest-flow-message" role="alert">{{ session('message') }}</div>
+        @endif
+
+        <form method="POST" action="{{ route('login.otp.verify') }}">
+            @csrf
+
+            <label for="token">One-Time Code</label>
+            <input class="guest-flow-code" id="token" type="text" name="token" value="{{ old('token') }}" required autofocus inputmode="numeric" autocomplete="one-time-code" aria-describedby="token-help">
+            <small id="token-help">Enter the code exactly as it appears in your email.</small>
+            @error('token')<span class="guest-flow-error">{{ $message }}</span>@enderror
+
+            <div class="guest-flow-actions">
+                <button class="button--primary" type="submit">Verify and Log In</button>
+                <a class="button--navy-outline" href="{{ route('login') }}">Back to Login</a>
             </div>
-        </div>
-    </section>
-    <!-- End Sign In Area -->
-</x-marketing>
+        </form>
+    </div>
+</section>

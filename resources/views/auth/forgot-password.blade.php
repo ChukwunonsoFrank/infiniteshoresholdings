@@ -1,40 +1,24 @@
-<x-marketing>
-    <!-- Start Open Account Banner -->
-    <section class="open-account-area ptb-100">
-        <div class="container">
-            <div class="section-title">
-                <h2>Password Reset</h2>
+@include('auth.partials.marketing-card-styles')
+
+<section class="guest-flow-page" aria-labelledby="forgot-password-title">
+    <div class="guest-flow-card">
+        <h1 id="forgot-password-title">Reset your password</h1>
+        <p>Enter the email address associated with your account and we will send you a secure password reset link.</p>
+
+        @if(session('status'))
+            <div class="guest-flow-status" role="status">{{ session('status') }}</div>
+        @endif
+
+        <form method="POST" action="{{ route('password.email') }}">
+            @csrf
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email">
+            @error('email')<span class="guest-flow-error">{{ $message }}</span>@enderror
+
+            <div class="guest-flow-actions">
+                <button class="button--primary" type="submit">Email Password Reset Link</button>
+                <a class="button--navy-outline" href="{{ route('login') }}">Back to Login</a>
             </div>
-
-            <div class="open-account-form">
-                <form method="POST" action="{{ route('password.email') }}">
-                    @csrf
-                    @if (session('message'))
-                        <div class="alert alert-danger show" role="alert">
-                            {{ session('message') }}
-                        </div>
-                    @endif
-                    <div class="row">
-
-                        <div class="col-lg-6 col-md-6">
-                            <div class="form-group">
-                                <label>Email address</label>
-                                <input type="email" class="form-control" name="email" autofocus required>
-                                <x-input-error :messages="$errors->get('email')" class="mt-2" />
-                            </div>
-                        </div>
-
-                        <div class="col-lg-12">
-                            <div class="banner-form-btn">
-                                <button type="submit" class="default-btn">
-                                    Email Password Reset Link
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-    <!-- End Open Account Banner -->
-</x-marketing>
+        </form>
+    </div>
+</section>

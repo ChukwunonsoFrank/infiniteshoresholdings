@@ -15,7 +15,10 @@ class PasswordResetLinkController extends Controller
      */
     public function create()
     {
-        return view('auth.forgot-password');
+        return view('marketing.home', [
+            'contentView' => 'auth.forgot-password',
+            'pageTitle' => 'Forgot Password | Infinite Shores Holdings',
+        ]);
     }
 
     /**

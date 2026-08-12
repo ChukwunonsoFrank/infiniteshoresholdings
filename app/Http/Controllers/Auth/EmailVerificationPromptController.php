@@ -18,6 +18,9 @@ class EmailVerificationPromptController extends Controller
     {
         return $request->user()->hasVerifiedEmail()
                     ? redirect()->intended(RouteServiceProvider::HOME)
-                    : view('auth.verify-email');
+                    : view('marketing.home', [
+                        'contentView' => 'auth.verify-email',
+                        'pageTitle' => 'Verify Email | Infinite Shores Holdings',
+                    ]);
     }
 }

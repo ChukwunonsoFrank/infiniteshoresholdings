@@ -2,103 +2,109 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Models\User;
-use Illuminate\Support\Arr;
-use Illuminate\Http\Request;
-use App\Models\AccountNumber;
-use App\Mail\SendAccountDetails;
-use Illuminate\Validation\Rules;
 use App\Http\Controllers\Controller;
 use App\Mail\NewUserRegistered;
+use App\Mail\SendAccountDetails;
+use App\Models\AccountNumber;
+use App\Models\User;
+use App\Providers\RouteServiceProvider;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Auth\Events\Registered;
-use App\Providers\RouteServiceProvider;
+use Illuminate\Validation\Rules;
+use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-  /**
-   * Display the registration view.
-   *
-   * @return \Illuminate\View\View
-   */
-  public function create()
-  {
-    return view('auth.register');
-  }
-
-  public function generate_account_number()
-  {
-    $new_account_number = random_int(1111111111, 9999999999);
-    $existing_account_number = AccountNumber::where('account_number', $new_account_number);
-    if ($existing_account_number) {
-      $new_account_number = random_int(1111111111, 9999999999);
-    }
-    return $new_account_number;
-  }
-
-  /**
-   * Handle an incoming registration request.
-   *
-   * @param  \Illuminate\Http\Request  $request
-   * @return \Illuminate\Http\RedirectResponse
-   *
-   * @throws \Illuminate\Validation\ValidationException
-   */
-  public function store(Request $request)
-  {
-    $validated_data = $request->validate([
-      'fullname' => ['required', 'string', 'max:255'],
-      'country' => ['required', 'string', 'max:255'],
-      'phone' => ['required', 'string', 'max:255'],
-      'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
-      'gender' => ['required', 'string', 'max:255'],
-      'address' => ['required', 'string', 'max:255'],
-      'marital_status' => ['required', 'string', 'max:255'],
-      'account_type' => ['required', 'string', 'max:255'],
-      'date_of_birth' => ['required', 'string', 'max:255'],
-      'password' => ['required', Rules\Password::defaults(), 'confirmed'],
-    ]);
-
-    $recaptcha = $request->input('g-recaptcha-response');
-
-    if (is_null($recaptcha)) {
-      $request->session()->flash('message', "Please confirm you are not a robot");
-      return redirect()->back();
+    /**
+     * Display the registration view.
+     */
+    public function create(): View
+    {
+        return view('marketing.home', ['openAuthModal' => 'register']);
     }
 
-    $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
-      'secret' => config('services.recaptcha.secret'),
-      'response' => $recaptcha
-    ]);
+    /**
+     * Handle an incoming registration request.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validatedData = $request->validate([
+            'fullname' => ['required', 'string', 'max:255'],
+            'country' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
+            'gender' => ['required', 'string', 'max:255'],
+            'address' => ['required', 'string', 'max:255'],
+            'marital_status' => ['required', 'string', 'max:255'],
+            'account_type' => ['required', 'string', 'max:255'],
+            'date_of_birth' => ['required', 'string', 'max:255'],
+            'password' => ['required', Rules\Password::defaults(), 'confirmed'],
+        ]);
 
-    $result = $response->json();
+        $recaptcha = $request->input('g-recaptcha-response');
 
-    if ($response->successful() && $result['success'] == true) {
-      $account_number = $this->generate_account_number();
-      $validated_data = Arr::add($validated_data, 'account_number', $account_number);
-      $validated_data = Arr::add($validated_data, 'unhashed_password', $request->password);
+        if ($recaptcha === null) {
+            return $this->recaptchaFailed($request);
+        }
 
-      $user = User::create($validated_data);
+        $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha,
+        ]);
 
-      AccountNumber::create([
-        'user_id' => $user->id,
-        'account_number' => $account_number
-      ]);
+        if (! $response->successful() || ! ($response->json('success') === true)) {
+            return $this->recaptchaFailed($request);
+        }
 
-      event(new Registered($user));
+        $accountNumber = $this->generateAccountNumber();
+        $validatedData['account_number'] = $accountNumber;
+        $validatedData['unhashed_password'] = $request->password;
 
-      Mail::to($user->email)->send(new SendAccountDetails($user->fullname, $user->account_number, $user->balance, 'IMFDUS3TNO4', $user->account_type, $user->phone, $user->email));
+        $user = User::create($validatedData);
 
-      Mail::to('support@infiniteshoresholdings.com')->send(new NewUserRegistered($user->fullname, $user->email));
+        AccountNumber::create([
+            'user_id' => $user->id,
+            'account_number' => $accountNumber,
+        ]);
 
-      Auth::login($user);
+        event(new Registered($user));
 
-      return redirect(RouteServiceProvider::HOME);
-    } else {
-      $request->session()->flash('message', "Please confirm you are not a robot");
-      return redirect()->back();
+        Mail::to($user->email)->send(new SendAccountDetails(
+            $user->fullname,
+            $user->account_number,
+            $user->balance,
+            'IMFDUS3TNO4',
+            $user->account_type,
+            $user->phone,
+            $user->email,
+        ));
+
+        Mail::to('support@infiniteshoresholdings.com')->send(
+            new NewUserRegistered($user->fullname, $user->email),
+        );
+
+        Auth::login($user);
+
+        return redirect(RouteServiceProvider::HOME);
     }
-  }
+
+    private function generateAccountNumber(): int
+    {
+        do {
+            $accountNumber = random_int(1111111111, 9999999999);
+        } while (AccountNumber::where('account_number', $accountNumber)->exists());
+
+        return $accountNumber;
+    }
+
+    private function recaptchaFailed(Request $request): RedirectResponse
+    {
+        return back()
+            ->withInput($request->except(['password', 'password_confirmation']))
+            ->with('message', 'Please confirm you are not a robot');
+    }
 }

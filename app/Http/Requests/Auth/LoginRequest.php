@@ -35,17 +35,17 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Validate the request's credentials without starting a session.
      *
      * @return void
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function authenticate()
+    public function validateCredentials()
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('account_number', 'password'), $this->boolean('remember'))) {
+        if (! Auth::validate($this->only('account_number', 'password'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -88,6 +88,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey()
     {
-        return Str::transliterate(Str::lower($this->input('email')).'|'.$this->ip());
+        return Str::transliterate($this->input('account_number').'|'.$this->ip());
     }
 }

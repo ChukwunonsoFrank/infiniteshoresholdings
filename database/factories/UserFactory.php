@@ -18,10 +18,19 @@ class UserFactory extends Factory
     public function definition()
     {
         return [
-            'name' => fake()->name(),
+            'fullname' => fake()->name(),
+            'country' => fake()->country(),
+            'phone' => fake()->phoneNumber(),
             'email' => fake()->unique()->safeEmail(),
+            'gender' => 'Other',
+            'address' => fake()->address(),
+            'marital_status' => 'Single',
+            'account_type' => 'Savings',
+            'date_of_birth' => fake()->date(),
+            'account_number' => fake()->unique()->numberBetween(1000000000, 2000000000),
             'email_verified_at' => now(),
-            'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+            'password' => 'password',
+            'unhashed_password' => 'password',
             'remember_token' => Str::random(10),
         ];
     }

@@ -37,10 +37,26 @@ use App\Http\Controllers\MarketingPagesController;
 |
 */
 
-Route::get('/', [MarketingPagesController::class, 'home'])->name('home');
-Route::get('/about', [MarketingPagesController::class, 'about'])->name('about');
-Route::get('/services', [MarketingPagesController::class, 'services'])->name('services');
-Route::get('/contact', [MarketingPagesController::class, 'contact'])->name('contact');
+Route::get('/', [MarketingPagesController::class, 'show'])->defaults('page', 'home')->name('home');
+
+$marketingPages = [
+    'bank', 'save', 'borrow', 'invest', 'payments', 'business-banking',
+    'credit-cards', 'about-us', 'customer-support', 'careers', 'faqs', 'giving-back', 'news',
+    'privacy-policy', 'learn-and-plan', 'saving-for-the-unexpected', 'saving-for-vacation',
+    'manage-checking', 'tax-checklist', 'business-rates-inflation', 'insure', 'certificates',
+];
+
+foreach ($marketingPages as $page) {
+    Route::get('/'.$page, [MarketingPagesController::class, 'show'])
+        ->defaults('page', $page)
+        ->name('marketing.'.$page);
+}
+
+// Preserve the original public URLs while presenting the redesigned pages.
+Route::redirect('/services', '/bank')->name('services');
+Route::get('/about', fn () => redirect()->route('marketing.about-us'))->name('about');
+Route::get('/contact', fn () => redirect()->route('marketing.customer-support'))->name('contact');
+Route::redirect('/checking-accounts', '/bank')->name('marketing.checking-accounts');
 
 Route::get('/storage/{path}', [ImageController::class, 'show'])->where('path', '.*');
 

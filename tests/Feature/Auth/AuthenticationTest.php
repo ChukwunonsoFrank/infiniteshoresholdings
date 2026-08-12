@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -20,26 +21,55 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_authenticate_using_the_login_screen()
     {
+        Mail::fake();
         $user = User::factory()->create();
 
         $response = $this->post('/login', [
-            'email' => $user->email,
+            'account_number' => $user->account_number,
             'password' => 'password',
         ]);
 
+        $this->assertGuest();
+        $response->assertRedirect('/login/otp');
+        $this->get('/login/otp')->assertOk();
+
+        $otp = $user->fresh()->otp_token;
+        $response = $this->post('/login/otp', ['token' => $otp]);
+
         $this->assertAuthenticated();
         $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertSame('', $user->fresh()->otp_token);
     }
 
     public function test_users_can_not_authenticate_with_invalid_password()
     {
+        Mail::fake();
         $user = User::factory()->create();
 
-        $this->post('/login', [
-            'email' => $user->email,
+        $response = $this->post('/login', [
+            'account_number' => $user->account_number,
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
+        $response->assertSessionHasErrors('e');
+        Mail::assertNothingSent();
+    }
+
+    public function test_users_can_not_authenticate_with_an_invalid_otp()
+    {
+        Mail::fake();
+        $user = User::factory()->create();
+
+        $this->post('/login', [
+            'account_number' => $user->account_number,
+            'password' => 'password',
+        ]);
+
+        $response = $this->post('/login/otp', ['token' => '000000']);
+
+        $this->assertGuest();
+        $response->assertRedirect('/login/otp');
+        $response->assertSessionHas('message', 'Invalid OTP Token');
     }
 }

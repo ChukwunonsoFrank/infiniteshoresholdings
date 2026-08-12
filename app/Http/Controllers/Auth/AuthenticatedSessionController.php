@@ -6,85 +6,79 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Mail\SendLoginOTPToken;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-  /**
-   * Display the login view.
-   *
-   * @return \Illuminate\View\View
-   */
-  public function create()
-  {
-    return view('auth.login');
-  }
-
-  /**
-   * Handle an incoming authentication request.
-   *
-   * @param  \App\Http\Requests\Auth\LoginRequest  $request
-   * @return \Illuminate\Http\RedirectResponse
-   */
-  public function store(LoginRequest $request)
-  {
-    $recaptcha = $request->input('g-recaptcha-response');
-
-    if (is_null($recaptcha)) {
-      $request->session()->flash('message', "Please confirm you are not a robot");
-      return redirect()->back();
+    /**
+     * Display the login view.
+     */
+    public function create(): View
+    {
+        return view('marketing.home', ['openAuthModal' => 'login']);
     }
 
-    $response = Http::get("https://www.google.com/recaptcha/api/siteverify", [
-      'secret' => config('services.recaptcha.secret'),
-      'response' => $recaptcha
-    ]);
+    /**
+     * Send a one-time login code after verifying reCAPTCHA.
+     */
+    public function store(LoginRequest $request): RedirectResponse
+    {
+        $recaptcha = $request->input('g-recaptcha-response');
 
-    $result = $response->json();
+        if ($recaptcha === null) {
+            return $this->recaptchaFailed($request);
+        }
 
-    if ($response->successful() && $result['success'] == true) {
-      try {
-        $otp = strval(rand(100000, 999999));
-
-        User::where('account_number', $request->account_number)->update([
-          'otp_token' => $otp
+        $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha,
         ]);
 
-        $recipientAddress = User::where('account_number', $request->account_number)->pluck('email');
+        if (! $response->successful() || ! ($response->json('success') === true)) {
+            return $this->recaptchaFailed($request);
+        }
 
-        Mail::to($recipientAddress)->send(new SendLoginOTPToken($otp));
+        $request->validateCredentials();
 
-        return view('auth.otp', [
-          'account_number' => $request->account_number,
-          'password' => $request->password,
+        $user = User::where('account_number', $request->account_number)->first();
+
+        $otp = (string) random_int(100000, 999999);
+        $user->otp_token = $otp;
+        $user->save();
+
+        $request->session()->put([
+            'login.pending_user_id' => $user->id,
+            'login.remember' => $request->boolean('remember'),
         ]);
-      } catch (\Exception $e) {
-        return back()->with('message', $e->getMessage());
-      }
-    } else {
-      $request->session()->flash('message', "Please confirm you are not a robot");
-      return redirect()->back();
+
+        Mail::to($user->email)->send(new SendLoginOTPToken($otp));
+
+        return redirect()->route('login.otp');
     }
-  }
 
-  /**
-   * Destroy an authenticated session.
-   *
-   * @param  \Illuminate\Http\Request  $request
-   * @return \Illuminate\Http\RedirectResponse
-   */
-  public function destroy(Request $request)
-  {
-    Auth::guard('web')->logout();
+    /**
+     * Destroy an authenticated session.
+     */
+    public function destroy(Request $request): RedirectResponse
+    {
+        Auth::guard('web')->logout();
 
-    $request->session()->invalidate();
+        $request->session()->invalidate();
 
-    $request->session()->regenerateToken();
+        $request->session()->regenerateToken();
 
-    return redirect('/login');
-  }
+        return redirect('/login');
+    }
+
+    private function recaptchaFailed(Request $request): RedirectResponse
+    {
+        return back()
+            ->withInput($request->except(['password', 'password_confirmation']))
+            ->with('message', 'Please confirm you are not a robot');
+    }
 }

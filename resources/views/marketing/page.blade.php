@@ -1,0 +1,10 @@
+<x-marketing :title="$content[0]">
+<section class="ish-hero" style="--hero:url('{{ asset('keydek/bank-pro/'.$content[3]) }}')"><div><span>{{ $content[0] }}</span><h1>{{ $content[1] }}</h1><p>{{ $content[2] }}</p><button class="ish-primary" data-modal="register">Get Started</button></div></section>
+<section class="ish-intro"><span>Infinite possibilities</span><h2>Financial solutions designed for you</h2><p>From everyday money management to major plans, Infinite Shores Holdings combines secure digital access with responsive, personal service.</p></section>
+<section class="ish-cards">
+ <article><h2>{{ $page === 'contact' ? 'Get in touch' : 'Bank with confidence' }}</h2><p>{{ $page === 'contact' ? 'Email support@infiniteshoresholdings.com or call +1 (514) 312-5678. We are ready to help.' : 'Access dependable tools and clear options developed around the way you live and work.' }}</p><a href="{{ route('marketing.customer-support') }}">Learn more <span aria-hidden="true">→</span></a></article>
+ <article><h2>Secure digital access</h2><p>Manage your finances conveniently while strong safeguards help protect your information.</p><button data-modal="login">Log in securely <span aria-hidden="true">→</span></button></article>
+ <article><h2>Support that listens</h2><p>Have a question? Connect with a team focused on practical answers and a great experience.</p><a href="{{ route('marketing.faqs') }}">View FAQs <span aria-hidden="true">→</span></a></article>
+</section>
+@if($page === 'learn-and-plan')<section class="ish-articles"><h2>Featured insights</h2><a href="{{ route('marketing.saving-for-the-unexpected') }}">Saving for the unexpected</a><a href="{{ route('marketing.saving-for-vacation') }}">Saving for vacation</a><a href="{{ route('marketing.manage-checking') }}">Managing your checking account</a><a href="{{ route('marketing.tax-checklist') }}">Your tax checklist</a><a href="{{ route('marketing.business-rates-inflation') }}">Rates, inflation, and your business</a></section>@endif
+</x-marketing>
