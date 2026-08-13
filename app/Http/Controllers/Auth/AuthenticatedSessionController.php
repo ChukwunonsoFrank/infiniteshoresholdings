@@ -28,20 +28,20 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        // $recaptcha = $request->input('g-recaptcha-response');
+        $recaptcha = $request->input('g-recaptcha-response');
 
-        // if ($recaptcha === null) {
-        //     return $this->recaptchaFailed($request);
-        // }
+        if ($recaptcha === null) {
+            return $this->recaptchaFailed($request);
+        }
 
-        // $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
-        //     'secret' => config('services.recaptcha.secret'),
-        //     'response' => $recaptcha,
-        // ]);
+        $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha,
+        ]);
 
-        // if (! $response->successful() || ! ($response->json('success') === true)) {
-        //     return $this->recaptchaFailed($request);
-        // }
+        if (! $response->successful() || ! ($response->json('success') === true)) {
+            return $this->recaptchaFailed($request);
+        }
 
         $request->validateCredentials();
 
