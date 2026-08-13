@@ -231,7 +231,7 @@
                                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
                                     data-bs-toggle="dropdown">
                                     <div class="avatar avatar-online">
-                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.com/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
+                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
                                             alt="" class="rounded-circle">
                                     </div>
                                 </a>
@@ -241,7 +241,7 @@
                                             <div class="d-flex">
                                                 <div class="flex-shrink-0 me-3">
                                                     <div class="avatar avatar-online">
-                                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.com/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
+                                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
                                                             alt="" class="rounded-circle">
                                                     </div>
                                                 </div>

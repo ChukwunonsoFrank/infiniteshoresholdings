@@ -48,6 +48,7 @@
                     <select name="status" class="form-control">
                         <option value="pending" {{ $transfer->status === 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="confirmed" {{ $transfer->status === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
+                        <option value="declined" {{ $transfer->status === 'declined' ? 'selected' : '' }}>Declined</option>
                     </select> <br>
 
                     <label for="">Date:</label> <br>

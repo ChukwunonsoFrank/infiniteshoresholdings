@@ -1,30 +1,30 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Artisan;
-use App\Http\Controllers\DepositController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ReferralController;
-use App\Http\Controllers\WithdrawController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\InvestmentController;
-use App\Http\Controllers\TransactionsController;
-use App\Http\Controllers\LocalTransferController;
-use App\Http\Controllers\DepositHistoryController;
-use App\Http\Controllers\EarningHistoryController;
-use App\Http\Controllers\DomesticTransferController;
-use App\Http\Controllers\WithdrawalHistoryController;
-use App\Http\Controllers\Admin\PendingDepositsController;
-use App\Http\Controllers\InternationalTransferController;
-use App\Http\Controllers\Admin\PendingTransfersController;
-use App\Http\Controllers\Admin\MaturedInvestmentsController;
-use App\Http\Controllers\Admin\PendingInvestmentsController;
-use App\Http\Controllers\Admin\PendingWithdrawalsController;
 use App\Http\Controllers\Admin\AdminTransactionsController;
 use App\Http\Controllers\Admin\ConfirmedWithdrawalsController;
+use App\Http\Controllers\Admin\MaturedInvestmentsController;
+use App\Http\Controllers\Admin\PendingDepositsController;
+use App\Http\Controllers\Admin\PendingInvestmentsController;
+use App\Http\Controllers\Admin\PendingTransfersController;
+use App\Http\Controllers\Admin\PendingWithdrawalsController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepositController;
+use App\Http\Controllers\DepositHistoryController;
+use App\Http\Controllers\DomesticTransferController;
+use App\Http\Controllers\EarningHistoryController;
 use App\Http\Controllers\ImageController;
+use App\Http\Controllers\InternationalTransferController;
+use App\Http\Controllers\InvestmentController;
+use App\Http\Controllers\LocalTransferController;
 use App\Http\Controllers\MarketingPagesController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReferralController;
+use App\Http\Controllers\TransactionsController;
+use App\Http\Controllers\WithdrawalHistoryController;
+use App\Http\Controllers\WithdrawController;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,7 +75,6 @@ Route::get('/cache', function () {
     dd('optimized app cache');
 });
 
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -123,7 +122,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Route::get('/referrals', [ReferralController::class, 'index'])->name('referral');
 });
 
-
 Route::middleware('admin')->group(function () {
     Route::get('/admin/users', [UserController::class, 'index']);
     Route::get('/admin/users/suspend', [UserController::class, 'suspend']);
@@ -144,7 +142,8 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/deposits/details', [PendingDepositsController::class, 'store']);
 
     Route::get('/admin/transfers/pending', [PendingTransfersController::class, 'index']);
-    Route::get('/admin/transfers/approve', [PendingTransfersController::class, 'approve']);
+    Route::post('/admin/transfers/approve', [PendingTransfersController::class, 'approve']);
+    Route::post('/admin/transfers/decline', [PendingTransfersController::class, 'decline']);
     Route::get('/admin/transfers/details', [PendingTransfersController::class, 'edit']);
     Route::post('/admin/transfers/details', [PendingTransfersController::class, 'store']);
 
@@ -177,4 +176,4 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/contact', [ProfileController::class, 'contact']);
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

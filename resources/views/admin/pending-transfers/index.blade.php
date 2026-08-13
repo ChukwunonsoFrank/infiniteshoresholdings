@@ -5,6 +5,15 @@
           <x-admin-navbar></x-admin-navbar>
       
           <div class="col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main">
+            @if (session('message'))
+              <div class="alert alert-info alert-dismissible show" role="alert">
+                <strong>{{ session('message') }}</strong>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            @endif
+
             <h1 class="sub-header">
               <div class="btn-group pull-right" role="group" aria-label="Basic example">
               <button type="button" class="btn btn-primary">Print</button>
@@ -24,8 +33,7 @@
                     <th>Description</th>
                     <th>Status</th>
                     <th>Date</th>
-                    <th></th>
-                    <th></th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -39,16 +47,22 @@
                       <td>{{ $transfer->description }}</td>
                       <td>{{ $transfer->status }}</td>
                       <td>{{ $transfer->created_at }}</td>
-                      <td>
-                        <a href="/admin/transfers/approve?id={{ $transfer->id }}" class="btn btn-sm btn-warning" data-toggle="tooltip" data-placement="top" title="" data-original-title="Approve transfer"><span class="fas fa-check"></span></a>
-                      </td>
-                      <td style="width: 100px">
+                      <td style="white-space: nowrap">
                         <a href="/admin/transfers/details?id={{ $transfer->id }}" class="btn btn-sm btn-success" data-toggle="tooltip" data-placement="top" title="" data-original-title="Edit transfer">
                           <span class="fas fa-pen"></span>
                         </a>
-                        <a href="/admin/transfers/delete?id={{ $transfer->id }}" class="btn btn-sm btn-danger" data-toggle="tooltip" data-placement="top" title="" onclick="return confirm('Are you sure?')" data-original-title="Delete transfer">
-                          <span class="fas fa-trash"></span>
-                        </a>
+                        <form action="/admin/transfers/approve?id={{ $transfer->id }}" method="POST" style="display: inline">
+                          @csrf
+                          <button type="submit" class="btn btn-sm btn-warning" data-toggle="tooltip" data-placement="top" title="" data-original-title="Approve transfer" onclick="return confirm('Approve this transfer?')">
+                            <span class="fas fa-check"></span>
+                          </button>
+                        </form>
+                        <form action="/admin/transfers/decline?id={{ $transfer->id }}" method="POST" style="display: inline">
+                          @csrf
+                          <button type="submit" class="btn btn-sm btn-danger" data-toggle="tooltip" data-placement="top" title="" data-original-title="Decline transfer" onclick="return confirm('Decline this transfer?')">
+                            <span class="fas fa-times"></span>
+                          </button>
+                        </form>
                       </td>
                   </tr>
                   @endforeach

@@ -52,6 +52,25 @@ class AuthenticationTest extends TestCase
         $this->assertSame('', $user->fresh()->otp_token);
     }
 
+    public function test_users_with_otp_disabled_can_not_authenticate()
+    {
+        Mail::fake();
+        $user = User::factory()->create(['otp_disabled' => true]);
+
+        $response = $this->from('/login')->post('/login', [
+            'account_number' => $user->account_number,
+            'password' => 'password',
+            'g-recaptcha-response' => 'valid-token',
+        ]);
+
+        $this->assertGuest();
+        $response->assertRedirect('/login');
+        $response->assertSessionHas('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
+        $response->assertSessionMissing('login.pending_user_id');
+        $this->assertSame('', $user->fresh()->otp_token);
+        Mail::assertNothingSent();
+    }
+
     public function test_users_can_not_authenticate_with_invalid_password()
     {
         Mail::fake();

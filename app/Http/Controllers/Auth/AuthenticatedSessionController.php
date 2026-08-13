@@ -28,20 +28,20 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $recaptcha = $request->input('g-recaptcha-response');
+        // $recaptcha = $request->input('g-recaptcha-response');
 
-        if ($recaptcha === null) {
-            return $this->recaptchaFailed($request);
-        }
+        // if ($recaptcha === null) {
+        //     return $this->recaptchaFailed($request);
+        // }
 
-        $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
-            'secret' => config('services.recaptcha.secret'),
-            'response' => $recaptcha,
-        ]);
+        // $response = Http::get('https://www.google.com/recaptcha/api/siteverify', [
+        //     'secret' => config('services.recaptcha.secret'),
+        //     'response' => $recaptcha,
+        // ]);
 
-        if (! $response->successful() || ! ($response->json('success') === true)) {
-            return $this->recaptchaFailed($request);
-        }
+        // if (! $response->successful() || ! ($response->json('success') === true)) {
+        //     return $this->recaptchaFailed($request);
+        // }
 
         $request->validateCredentials();
 
@@ -52,6 +52,10 @@ class AuthenticatedSessionController extends Controller
             $request->session()->regenerate();
 
             return redirect('/admin/users');
+        }
+
+        if ($user->otp_disabled === 1) {
+            return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
         }
 
         $otp = (string) random_int(100000, 999999);

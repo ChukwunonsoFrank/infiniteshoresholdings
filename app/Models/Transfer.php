@@ -9,6 +9,10 @@ class Transfer extends Model
 {
     use HasFactory;
 
+    protected $attributes = [
+        'status' => 'pending',
+    ];
+
     protected $fillable = [
         'user_id',
         'hash',
@@ -26,7 +30,8 @@ class Transfer extends Model
         'status',
     ];
 
-    public function user() {
+    public function user()
+    {
         return $this->belongsTo(User::class, 'user_id');
     }
 }

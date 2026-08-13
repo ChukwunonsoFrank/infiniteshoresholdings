@@ -20,10 +20,23 @@
         }
     </style>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <!-- Smartsupp Live Chat script -->
+    <script type="text/javascript">
+    var _smartsupp = _smartsupp || {};
+    _smartsupp.key = '92d4e149e541338c3b22e67d865571418a1ae73e';
+    window.smartsupp||(function(d) {
+      var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+      s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+      c.type='text/javascript';c.charset='utf-8';c.async=true;
+      c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+    })(document);
+    </script>
+    <noscript>Powered by <a href="https://www.smartsupp.com" target="_blank">Smartsupp</a></noscript>
+
 </head>
 <body>
 <header class="ish-header">
-    <div class="ish-top"><a href="mailto:support@infiniteshoresholdings.com">support@infiniteshoresholdings.com</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
+    <div class="ish-top"><a href="mailto:support@infiniteshoresholdings.co">support@infiniteshoresholdings.co</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
     <div class="ish-nav">
         <a href="{{ route('home') }}" class="ish-logo"><img src="{{ asset('assets/img/logo-1.png') }}" alt="Infinite Shores Holdings"></a>
         <button class="ish-menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>

@@ -513,12 +513,12 @@
                                     Customer Service
                                 </p>
                                 <p class="l-header__nav-contacts__item-cta">
-                                    <a href="mailto:support@infiniteshoresholdings.com">
+                                    <a href="mailto:support@infiniteshoresholdings.co">
                                         <span class="icon">
                                             <img src="{{ asset('keydek/bank-pro/icons/footer-icons/call-citadel-credit-union.svg') }}"
                                                 width="15" height="15" alt="">
                                         </span>
-                                        support@infiniteshoresholdings.com                                    </a>
+                                        support@infiniteshoresholdings.co                                    </a>
                                 </p>
                             </div>
                         </div>
@@ -684,7 +684,7 @@
                         <div class="join-cta-content l-contain u-align-center">
                             <h2 class="join-cta__title ">Ready to speak with a representative about a Infinite Shores Holdings savings
                                 account? </h2>
-                            <a href="mailto:support@infiniteshoresholdings.com" class="join-cta__link" rel="noopener noreferrer"
+                            <a href="mailto:support@infiniteshoresholdings.co" class="join-cta__link" rel="noopener noreferrer"
                                 target="_blank" title="Online Appointment Scheduling">Schedule
                                 Appointment</a>
                         </div>
@@ -719,7 +719,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--phone"
-                        href="mailto:support@infiniteshoresholdings.com">support@infiniteshoresholdings.com</a></h2>
+                        href="mailto:support@infiniteshoresholdings.co">support@infiniteshoresholdings.co</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Customer Service</h3>
             </div>
         </div>
@@ -728,7 +728,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--video"
-                        href="mailto:support@infiniteshoresholdings.com">Video
+                        href="mailto:support@infiniteshoresholdings.co">Video
                         Connect</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Chat Virtually</h3>
             </div>
@@ -806,7 +806,7 @@
                                             class='footer-services__nav-link'>Infinite Shores Holdings Security<sup>&trade;</sup></a></li>
                                     
                                     <li class='footer-services__nav-item'><a
-                                            href='mailto:support@infiniteshoresholdings.com'
+                                            href='mailto:support@infiniteshoresholdings.co'
                                             class='footer-services__nav-link'>Email Us</a></li>
                                 </ul>
                                 <img src="{{ asset('assets/img/logo-1.png') }}"
