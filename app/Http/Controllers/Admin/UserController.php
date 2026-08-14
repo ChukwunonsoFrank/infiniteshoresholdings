@@ -124,7 +124,7 @@ class UserController extends Controller
             $user->save();
 
             Deposit::create([
-                'user_id' => auth()->user()->id,
+                'user_id' => $user->id,
                 'hash' => Str::ulid(),
                 'payment_hash' => Str::ulid(),
                 'payment_method' => 'Auto',

@@ -80,6 +80,23 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(1, Transfer::where('transaction_type', 'Transfer(Credit)')->count());
     }
 
+    public function test_approved_transfer_contributes_to_total_debit_on_dashboard()
+    {
+        Mail::fake();
+        [$admin, $sender, $recipient] = $this->users();
+        $transfer = $this->pendingTransfer($sender, $recipient->account_number);
+
+        $this->actingAs($admin)
+            ->post('/admin/transfers/approve?id='.$transfer->id)
+            ->assertRedirect();
+
+        $this->actingAs($sender)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSeeText('Total Debit')
+            ->assertSeeText('$135');
+    }
+
     public function test_declining_a_pending_transfer_does_not_change_balances()
     {
         [$admin, $sender, $recipient] = $this->users();
