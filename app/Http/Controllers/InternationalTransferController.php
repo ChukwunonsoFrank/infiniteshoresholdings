@@ -5,11 +5,10 @@ namespace App\Http\Controllers;
 use App\Mail\AdminNotification;
 use App\Mail\SendOTPToken;
 use App\Mail\TransferInitiated;
-use App\Models\Transfer;
 use App\Models\User;
+use App\Services\TransferService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 
 class InternationalTransferController extends Controller
 {
@@ -71,7 +70,7 @@ class InternationalTransferController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, TransferService $transferService)
     {
         $amount = floatval($request->amount);
         $account_number = $request->account_number;
@@ -89,21 +88,21 @@ class InternationalTransferController extends Controller
             return back()->with('message', 'Invalid OTP Token. Please check your token and try again.');
         }
 
-        $transfer = Transfer::create([
-            'user_id' => auth()->user()->id,
-            'hash' => Str::ulid(),
-            'transaction_type' => 'Transfer',
+        $transfer = $transferService->create(auth()->user(), [
             'transfer_type' => 'International',
             'account_number' => $account_number,
             'swift_code' => $swift_code,
             'receipient_name' => $receipient_name,
             'receipient_bank' => $receipient_bank,
-            'amount' => $amount * 100,
+            'amount' => $amount,
             'description' => $description,
             'account_type' => $account_type,
             'bank_country' => $bank_country,
-            'status' => 'pending',
         ]);
+
+        if (is_null($transfer)) {
+            return back()->with('message', 'Insufficient balance. Please deposit to make a transfer.');
+        }
 
         Mail::to(auth()->user()->email)->send(new TransferInitiated(auth()->user()->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_name, $transfer->receipient_bank, $transfer->description, $transfer->status));
 

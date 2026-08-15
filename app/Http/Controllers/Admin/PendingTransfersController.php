@@ -5,11 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\TransferApproved;
 use App\Models\Transfer;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 
 class PendingTransfersController extends Controller
 {
@@ -27,69 +24,17 @@ class PendingTransfersController extends Controller
 
     public function approve(Request $request)
     {
-        $approved = DB::transaction(function () use ($request) {
-            $transfer = Transfer::whereKey($request->id)->lockForUpdate()->firstOrFail();
+        $transfer = Transfer::with('user')->findOrFail($request->id);
+        $approved = Transfer::whereKey($transfer->id)
+            ->where('status', 'pending')
+            ->update(['status' => 'confirmed']);
 
-            if ($transfer->status !== 'pending') {
-                return null;
-            }
-
-            $recipientId = User::where('account_number', $transfer->account_number)->value('id');
-            $userIds = array_values(array_unique(array_filter([$transfer->user_id, $recipientId])));
-            $users = User::whereIn('id', $userIds)
-                ->orderBy('id')
-                ->lockForUpdate()
-                ->get()
-                ->keyBy('id');
-            $sender = $users->get($transfer->user_id);
-
-            if ($sender->balance < $transfer->amount) {
-                return false;
-            }
-
-            $sender->balance -= $transfer->amount;
-            $sender->total_withdrawn += $transfer->amount;
-            $sender->save();
-
-            if ($recipientId) {
-                $recipient = $users->get($recipientId);
-                $recipient->balance += $transfer->amount;
-                $recipient->total_deposited += $transfer->amount;
-                $recipient->save();
-
-                Transfer::create([
-                    'user_id' => $recipient->id,
-                    'hash' => Str::ulid(),
-                    'transaction_type' => 'Transfer(Credit)',
-                    'transfer_type' => $transfer->transfer_type,
-                    'account_number' => $sender->account_number,
-                    'swift_code' => $transfer->swift_code,
-                    'account_type' => $transfer->account_type,
-                    'bank_country' => $transfer->bank_country,
-                    'routing_number' => $transfer->routing_number,
-                    'receipient_name' => $transfer->receipient_name,
-                    'receipient_bank' => $transfer->receipient_bank,
-                    'amount' => $transfer->amount,
-                    'description' => $transfer->description,
-                    'status' => 'confirmed',
-                ]);
-            }
-
-            $transfer->status = 'confirmed';
-            $transfer->save();
-
-            return [$transfer, $sender];
-        });
-
-        if ($approved === false) {
-            return back()->with('message', 'Transfer could not be approved because the user has insufficient funds.');
-        }
-
-        if ($approved === null) {
+        if (! $approved) {
             return back()->with('message', 'Transfer has already been processed.');
         }
 
-        [$transfer, $sender] = $approved;
+        $sender = $transfer->user;
+        $transfer->status = 'confirmed';
         Mail::to($sender->email)->send(new TransferApproved($sender->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_bank, $transfer->description, $transfer->status));
 
         return back()->with('message', 'Transfer approved.');
