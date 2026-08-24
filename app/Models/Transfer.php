@@ -16,6 +16,7 @@ class Transfer extends Model
     protected $fillable = [
         'user_id',
         'hash',
+        'transfer_group_id',
         'transaction_type',
         'transfer_type',
         'account_number',

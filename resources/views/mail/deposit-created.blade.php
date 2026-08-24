@@ -258,7 +258,11 @@ body, table, td, p, a, li, blockquote {
 		</tr>
 		<tr>
 			<td align="left" style="color:#5a5a5a;padding:20px 40px 0 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:14px;-webkit-font-smoothing:antialiased;line-height:1.4;" class="table-container">
+				 @if($credited ?? false)
+				 Your account has been credited with ${{ $amount }}.
+				 @else
 				 You just initiated a ${{ $amount }} deposit.
+				 @endif
 			</td>
 		</tr>
 		</tbody>
@@ -286,6 +290,7 @@ body, table, td, p, a, li, blockquote {
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
 			</tr>
+			@unless($credited ?? false)
 			<tr>
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
@@ -310,6 +315,7 @@ body, table, td, p, a, li, blockquote {
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
 			</tr>
+				@endunless
 			<tr>
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
@@ -322,6 +328,7 @@ body, table, td, p, a, li, blockquote {
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
 			</tr>
+				@unless($credited ?? false)
 			<tr>
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
@@ -334,6 +341,7 @@ body, table, td, p, a, li, blockquote {
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
 			</tr>
+			@endunless
 			</tbody>
 			</table>
 		</tr>

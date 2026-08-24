@@ -27,9 +27,12 @@ class TransferService
                 return null;
             }
 
+            $transferGroupId = $recipientId ? Str::ulid() : null;
+
             $transfer = Transfer::create(array_merge($attributes, [
                 'user_id' => $sender->id,
                 'hash' => Str::ulid(),
+                'transfer_group_id' => $transferGroupId,
                 'transaction_type' => 'Transfer',
                 'amount' => $amount,
                 'status' => 'pending',
@@ -48,10 +51,11 @@ class TransferService
                 Transfer::create(array_merge($attributes, [
                     'user_id' => $recipient->id,
                     'hash' => Str::ulid(),
+                    'transfer_group_id' => $transferGroupId,
                     'transaction_type' => 'Transfer(Credit)',
                     'account_number' => $sender->account_number,
                     'amount' => $amount,
-                    'status' => 'confirmed',
+                    'status' => 'pending',
                 ]));
             }
 

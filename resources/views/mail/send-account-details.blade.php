@@ -290,18 +290,6 @@ body, table, td, p, a, li, blockquote {
 				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
 				</td>
 				<td bgcolor="#FFFFFF" align="left" style="color:#5a5a5a;padding:10px 40px 10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
-                    SWIFT Code
-				</td>
-				<td bgcolor="#FFFFFF" align="left" style="color:#5a5a5a;padding:10px 40px 10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
-                {{ $swift_code }}
-				</td>
-				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
-				</td>
-			</tr>
-			<tr>
-				<td bgcolor="#FFF" width="40" align="left" style="color:#5a5a5a;padding:10px 0 10px 0;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
-				</td>
-				<td bgcolor="#FFFFFF" align="left" style="color:#5a5a5a;padding:10px 40px 10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">
                     Type of account
 				</td>
 				<td bgcolor="#FFFFFF" align="left" style="color:#5a5a5a;padding:10px 40px 10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;-webkit-font-smoothing:antialiased;line-height:1.4;">

@@ -14,6 +14,7 @@ class PendingTransfersController extends Controller
     {
         $pending_transfers = Transfer::with('user')
             ->where('status', 'pending')
+            ->where('transaction_type', '!=', 'Transfer(Credit)')
             ->latest()
             ->get();
 
@@ -24,8 +25,11 @@ class PendingTransfersController extends Controller
 
     public function approve(Request $request)
     {
-        $transfer = Transfer::with('user')->findOrFail($request->id);
-        $approved = Transfer::whereKey($transfer->id)
+        $transfer = Transfer::findOrFail($request->id);
+        $transfers = $transfer->transfer_group_id
+            ? Transfer::where('transfer_group_id', $transfer->transfer_group_id)
+            : Transfer::whereKey($transfer->id);
+        $approved = $transfers
             ->where('status', 'pending')
             ->update(['status' => 'confirmed']);
 
@@ -33,16 +37,26 @@ class PendingTransfersController extends Controller
             return back()->with('message', 'Transfer has already been processed.');
         }
 
-        $sender = $transfer->user;
-        $transfer->status = 'confirmed';
-        Mail::to($sender->email)->send(new TransferApproved($sender->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_bank, $transfer->description, $transfer->status));
+        $senderTransfer = $transfer->transfer_group_id
+            ? Transfer::with('user')
+                ->where('transfer_group_id', $transfer->transfer_group_id)
+                ->where('transaction_type', 'Transfer')
+                ->firstOrFail()
+            : $transfer->load('user');
+        $sender = $senderTransfer->user;
+        $senderTransfer->status = 'confirmed';
+        Mail::to($sender->email)->send(new TransferApproved($sender->fullname, $senderTransfer->hash, $senderTransfer->amount, $senderTransfer->transfer_type, $senderTransfer->account_number, $senderTransfer->receipient_bank, $senderTransfer->description, $senderTransfer->status));
 
         return back()->with('message', 'Transfer approved.');
     }
 
     public function decline(Request $request)
     {
-        $declined = Transfer::whereKey($request->id)
+        $transfer = Transfer::findOrFail($request->id);
+        $transfers = $transfer->transfer_group_id
+            ? Transfer::where('transfer_group_id', $transfer->transfer_group_id)
+            : Transfer::whereKey($transfer->id);
+        $declined = $transfers
             ->where('status', 'pending')
             ->update(['status' => 'declined']);
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Mail\DepositCredited;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -11,6 +12,7 @@ use App\Models\Deposit;
 use Illuminate\Support\Str;
 use App\Models\Transfer;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Mail;
 
 class UserController extends Controller
 {
@@ -123,15 +125,18 @@ class UserController extends Controller
             $user->total_deposited = ($new_total_deposited * 100);
             $user->save();
 
-            Deposit::create([
+            $deposit = Deposit::create([
                 'user_id' => $user->id,
                 'hash' => Str::ulid(),
                 'payment_hash' => Str::ulid(),
                 'payment_method' => 'Auto',
                 'amount' => (float)$amount * 100,
                 'description' => $description,
-                'confirmation_status' => 'confirmed'
+                'confirmation_status' => 'pending',
+                'credited_at' => now(),
             ]);
+
+            Mail::to($user->email)->send(new DepositCredited($user->fullname, $deposit->amount, $deposit->confirmation_status));
 
             session()->flash('message', 'Amount credited to user balance successfully!');
             return view('admin.user.debit-or-credit', ['user_id' => $user_id]);

@@ -48,12 +48,11 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(13550, $sender->fresh()->total_withdrawn);
         $this->assertSame(32550, $recipient->fresh()->balance);
         $this->assertSame(14550, $recipient->fresh()->total_deposited);
-        $this->assertDatabaseHas('transfers', [
-            'user_id' => $recipient->id,
-            'transaction_type' => 'Transfer(Credit)',
-            'amount' => 12550,
-            'status' => 'confirmed',
-        ]);
+        $recipientTransfer = Transfer::where('user_id', $recipient->id)->sole();
+        $this->assertSame('Transfer(Credit)', $recipientTransfer->transaction_type);
+        $this->assertSame(12550, $recipientTransfer->amount);
+        $this->assertSame('pending', $recipientTransfer->status);
+        $this->assertSame($transfer->transfer_group_id, $recipientTransfer->transfer_group_id);
     }
 
     public function test_transfer_to_an_unknown_account_immediately_changes_sender_balance_and_total_debit()
@@ -130,6 +129,40 @@ class PendingTransfersTest extends TestCase
         Mail::assertSent(TransferApproved::class, 1);
     }
 
+    public function test_approving_an_internal_transfer_confirms_both_records_without_changing_balances_again()
+    {
+        Mail::fake();
+        [$admin, $sender, $recipient] = $this->users();
+        $sender->forceFill(['otp_token' => '123456'])->save();
+
+        $this->actingAs($sender)->post('/local-transfer', [
+            'amount' => '125.00',
+            'account_number' => $recipient->account_number,
+            'receipient_name' => $recipient->fullname,
+            'receipient_bank' => 'Infinite Shores',
+            'description' => 'Internal pending transfer',
+            'otp_token' => '123456',
+        ]);
+
+        $senderTransfer = Transfer::where('user_id', $sender->id)->sole();
+        $recipientTransfer = Transfer::where('user_id', $recipient->id)->sole();
+
+        $this->assertSame('pending', $senderTransfer->status);
+        $this->assertSame('pending', $recipientTransfer->status);
+        $this->assertSame(37500, $sender->fresh()->balance);
+        $this->assertSame(32500, $recipient->fresh()->balance);
+
+        $this->actingAs($admin)
+            ->post('/admin/transfers/approve?id='.$senderTransfer->id)
+            ->assertRedirect();
+
+        $this->assertSame('confirmed', $senderTransfer->fresh()->status);
+        $this->assertSame('confirmed', $recipientTransfer->fresh()->status);
+        $this->assertSame(37500, $sender->fresh()->balance);
+        $this->assertSame(32500, $recipient->fresh()->balance);
+        Mail::assertSent(TransferApproved::class, 1);
+    }
+
     public function test_created_transfer_contributes_to_total_debit_on_dashboard()
     {
         Mail::fake();
@@ -167,12 +200,14 @@ class PendingTransfersTest extends TestCase
             'otp_token' => '123456',
         ]);
         $transfer = Transfer::where('user_id', $sender->id)->sole();
+        $recipientTransfer = Transfer::where('user_id', $recipient->id)->sole();
 
         $this->actingAs($admin)
             ->post('/admin/transfers/decline?id='.$transfer->id)
             ->assertRedirect();
 
         $this->assertSame('declined', $transfer->fresh()->status);
+        $this->assertSame('declined', $recipientTransfer->fresh()->status);
         $this->assertSame(37500, $sender->fresh()->balance);
         $this->assertSame(13500, $sender->fresh()->total_withdrawn);
         $this->assertSame(32500, $recipient->fresh()->balance);

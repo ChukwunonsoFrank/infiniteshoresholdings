@@ -17,6 +17,11 @@ class Deposit extends Model
         'amount',
         'description',
         'confirmation_status',
+        'credited_at',
+    ];
+
+    protected $casts = [
+        'credited_at' => 'datetime',
     ];
 
     public function user() {

@@ -18,7 +18,7 @@ class SendAccountDetails extends Mailable
      *
      * @return void
      */
-    public function __construct(private $fullname, private $account_number, private $account_balance, private $swift_code, private $account_type, private $phone, private $email)
+    public function __construct(private $fullname, private $account_number, private $account_balance, $swift_code, private $account_type, private $phone, private $email)
     {
         //
     }
@@ -48,7 +48,6 @@ class SendAccountDetails extends Mailable
                 'fullname' => $this->fullname,
                 'account_number' => $this->account_number,
                 'account_balance' => $this->account_balance / 100,
-                'swift_code' => $this->swift_code,
                 'account_type' => $this->account_type,
                 'phone' => $this->phone,
                 'email' => $this->email

@@ -7,6 +7,7 @@ use App\Models\Deposit;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Mail\DepositApproved;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
 class PendingDepositsController extends Controller
@@ -20,16 +21,24 @@ class PendingDepositsController extends Controller
 
     public function approve(Request $request) {
         $id = $request->id;
-        $deposit = Deposit::where('id', $id)->first();
-        $deposit->confirmation_status = 'confirmed';
-        $deposit->save();
 
-        $user = User::where('id', $deposit->user_id)->first();
-        $new_balance = ($user->balance / 100) + ($deposit->amount / 100);
-        $user->balance = $new_balance * 100;
-        $new_total_deposited = ($user->total_deposited / 100) + ($deposit->amount / 100);
-        $user->total_deposited = $new_total_deposited * 100;
-        $user->save();
+        [$deposit, $user] = DB::transaction(function () use ($id) {
+            $deposit = Deposit::where('id', $id)->lockForUpdate()->firstOrFail();
+            $user = User::where('id', $deposit->user_id)->lockForUpdate()->firstOrFail();
+
+            if ($deposit->credited_at === null) {
+                $user->balance += $deposit->amount;
+                $user->total_deposited += $deposit->amount;
+                $user->save();
+
+                $deposit->credited_at = now();
+            }
+
+            $deposit->confirmation_status = 'confirmed';
+            $deposit->save();
+
+            return [$deposit, $user];
+        });
 
         Mail::to($user->email)->send(new DepositApproved($user->fullname, $deposit->amount, $deposit->payment_method, $deposit->payment_hash, $deposit->hash, $deposit->confirmation_status));
         return back();
