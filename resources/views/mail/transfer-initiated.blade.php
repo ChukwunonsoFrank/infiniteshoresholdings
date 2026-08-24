@@ -253,12 +253,16 @@ body, table, td, p, a, li, blockquote {
 		</tr>
 		<tr>
 			<td align="left" style="color:#45535C;padding:20px 40px 0 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:800;font-size:18px;-webkit-font-smoothing:antialiased;line-height:1.2;" class="table-container">
-				 Hi, {{ $fullname }}
+				 Hi, {{ ($received ?? false) ? $recipient_name : $fullname }}
 			</td>
 		</tr>
 		<tr>
 			<td align="left" style="color:#5a5a5a;padding:20px 40px 0 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:14px;-webkit-font-smoothing:antialiased;line-height:1.4;" class="table-container">
+			@if($received ?? false)
+			{{ $sender_name }} just sent you ${{ $amount }}.
+			@else
             You just initiated a ${{ $amount }} {{ ucfirst($transfer_type) }} Transfer.
+			@endif
 			</td>
 		</tr>
 		</tbody>
@@ -269,6 +273,7 @@ body, table, td, p, a, li, blockquote {
 			</td>
 		</tr>
 		</table>
+		@unless($received ?? false)
 		<table cellpadding="0" cellspacing="0" border="0" align="center" width="640" style="width: 640px; min-width: 640px;" role="presentation" bgcolor="#FFFFFF">
 		<tbody>
 		<tr>
@@ -364,6 +369,7 @@ body, table, td, p, a, li, blockquote {
 		</tbody>
 
 		</table>
+		@endunless
 		<table cellpadding="0" cellspacing="0" border="0" align="center" width="640" style="width: 640px; min-width: 640px;" role="presentation" bgcolor="#FFFFFF">
 		<tr>
 			<td height="60" style="line-height:60px;min-height:60px;">

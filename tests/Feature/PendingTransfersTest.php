@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\TransferApproved;
+use App\Mail\TransferReceived;
 use App\Models\Transfer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -53,6 +54,18 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(12550, $recipientTransfer->amount);
         $this->assertSame('pending', $recipientTransfer->status);
         $this->assertSame($transfer->transfer_group_id, $recipientTransfer->transfer_group_id);
+        Mail::assertSent(TransferReceived::class, function (TransferReceived $mail) use ($recipient) {
+            $mail->assertTo($recipient->email);
+
+            return true;
+        });
+
+        $email = view('mail.transfer-received', [
+            'recipient_name' => $recipient->fullname,
+            'sender_name' => $sender->fullname,
+            'amount' => 125.5,
+        ])->render();
+        $this->assertStringContainsString($sender->fullname.' just sent you $125.5.', $email);
     }
 
     public function test_transfer_to_an_unknown_account_immediately_changes_sender_balance_and_total_debit()
@@ -77,6 +90,7 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(37450, $sender->fresh()->balance);
         $this->assertSame(13550, $sender->fresh()->total_withdrawn);
         $this->assertSame(1, Transfer::count());
+        Mail::assertNotSent(TransferReceived::class);
     }
 
     public function test_transfer_is_not_created_when_balance_is_insufficient_at_creation_time()
