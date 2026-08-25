@@ -17,6 +17,14 @@
                     <label for="">Account Number:</label> <br>
                     <input type="text" value="{{ $user->account_number}}" class="form-control" readonly> <br>
 
+                    <label for="swift_code">IMF Code:</label> <br>
+                    <input type="text" id="swift_code" name="swift_code" class="form-control"
+                        value="{{ $user->swift_code }}" readonly> <br>
+
+                    <label for="tax_code">Tax Code:</label> <br>
+                    <input type="text" id="tax_code" name="tax_code" class="form-control"
+                        value="{{ $user->tax_code }}" readonly> <br>
+
                     <label for="">Country:</label> <br>
                     <input type="text" name="country" class="form-control" value="{{ $user->country }}"> <br>
 

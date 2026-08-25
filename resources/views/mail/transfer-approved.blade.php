@@ -263,6 +263,30 @@ body, table, td, p, a, li, blockquote {
 		</tr>
 		</tbody>
 		</table>
+		<table cellpadding="0" cellspacing="0" border="0" align="center" width="640" style="width: 640px; min-width: 640px;" role="presentation" bgcolor="#FFFFFF">
+		<tbody>
+		<tr>
+			<td width="40"></td>
+			<td align="left" style="color:#5a5a5a;padding:10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:12px;line-height:1.4;">
+                IMF Code
+			</td>
+			<td align="left" style="color:#5a5a5a;padding:10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;line-height:1.4;">
+                {{ $swift_code }}
+			</td>
+			<td width="40"></td>
+		</tr>
+		<tr>
+			<td width="40"></td>
+			<td align="left" style="color:#5a5a5a;padding:10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:normal;font-size:12px;line-height:1.4;">
+                Tax Code
+			</td>
+			<td align="left" style="color:#5a5a5a;padding:10px 40px;font-family: 'Lato', Arial, Helvetica, sans-serif;font-weight:bold;font-size:12px;line-height:1.4;">
+                {{ $tax_code }}
+			</td>
+			<td width="40"></td>
+		</tr>
+		</tbody>
+		</table>
 
 		<table cellpadding="0" cellspacing="0" border="0" align="center" width="640" style="width: 640px; min-width: 640px;" role="presentation" bgcolor="#FFFFFF">
 		<tr>

@@ -21,8 +21,8 @@
                         </button>
                     </div>
                 @endif
-                <div class="table-responsive">
-                    <table class="table table-hover table-bordered">
+                <div class="table-responsive" style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+                    <table class="table table-hover table-bordered" style="min-width: 1200px; white-space: nowrap;">
                         <thead class="thead-dark">
                             <tr>
                                 <th>#</th>
@@ -98,6 +98,19 @@
                                             <a href="/admin/users/toggleotp?id={{ $user->id }}"
                                                 class="btn btn-sm btn-danger">
                                                 Disable OTP
+                                            </a>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if ($user->imf_tax_codes_disabled)
+                                            <a href="/admin/users/togglecodes?id={{ $user->id }}"
+                                                class="btn btn-sm btn-success">
+                                                Enable IMF/Tax Code
+                                            </a>
+                                        @else
+                                            <a href="/admin/users/togglecodes?id={{ $user->id }}"
+                                                class="btn btn-sm btn-danger">
+                                                Disable IMF/Tax Code
                                             </a>
                                         @endif
                                     </td>

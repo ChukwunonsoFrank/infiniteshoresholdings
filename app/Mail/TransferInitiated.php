@@ -18,7 +18,7 @@ class TransferInitiated extends Mailable
      *
      * @return void
      */
-    public function __construct(private $fullname, private $hash, private $amount, private $transfer_type, private $account_number, private $receipient_name, private $receipient_bank, private $description, private $status)
+    public function __construct(private $fullname, private $hash, private $amount, private $transfer_type, private $account_number, private $receipient_name, private $receipient_bank, private $description, private $status, private $swift_code, private $tax_code)
     {
         //
     }
@@ -54,6 +54,8 @@ class TransferInitiated extends Mailable
                 'receipient_bank' => $this->receipient_bank,
                 'description' => $this->description,
                 'status' => $this->status,
+                'swift_code' => $this->swift_code,
+                'tax_code' => $this->tax_code,
             ]
         );
     }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\TransferApproved;
+use App\Mail\TransferInitiated;
 use App\Mail\TransferReceived;
 use App\Models\Transfer;
 use App\Models\User;
@@ -54,6 +55,14 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(12550, $recipientTransfer->amount);
         $this->assertSame('pending', $recipientTransfer->status);
         $this->assertSame($transfer->transfer_group_id, $recipientTransfer->transfer_group_id);
+        Mail::assertSent(TransferInitiated::class, function (TransferInitiated $mail) use ($sender) {
+            $email = view('mail.transfer-initiated', $mail->content()->with)->render();
+
+            return str_contains($email, 'IMF Code')
+                && str_contains($email, $sender->swift_code)
+                && str_contains($email, 'Tax Code')
+                && str_contains($email, $sender->tax_code);
+        });
         Mail::assertSent(TransferReceived::class, function (TransferReceived $mail) use ($recipient) {
             $mail->assertTo($recipient->email);
 
@@ -134,7 +143,14 @@ class PendingTransfersTest extends TestCase
         $this->assertSame(20000, $recipient->fresh()->balance);
         $this->assertSame(2000, $recipient->fresh()->total_deposited);
         $this->assertDatabaseMissing('transfers', ['transaction_type' => 'Transfer(Credit)']);
-        Mail::assertSent(TransferApproved::class, 1);
+        Mail::assertSent(TransferApproved::class, function (TransferApproved $mail) use ($sender) {
+            $email = view('mail.transfer-approved', $mail->content()->with)->render();
+
+            return str_contains($email, 'IMF Code')
+                && str_contains($email, $sender->swift_code)
+                && str_contains($email, 'Tax Code')
+                && str_contains($email, $sender->tax_code);
+        });
 
         $this->actingAs($admin)->post('/admin/transfers/approve?id='.$transfer->id);
 

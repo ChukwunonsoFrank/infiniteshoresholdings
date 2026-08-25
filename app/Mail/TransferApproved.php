@@ -18,7 +18,7 @@ class TransferApproved extends Mailable
      *
      * @return void
      */
-    public function __construct(private $fullname, private $hash, private $amount, private $transfer_type, private $account_number, private $receipient_bank, private $description, private $confirmation_status)
+    public function __construct(private $fullname, private $hash, private $amount, private $transfer_type, private $account_number, private $receipient_bank, private $description, private $confirmation_status, private $swift_code, private $tax_code)
     {
         //
     }
@@ -52,7 +52,9 @@ class TransferApproved extends Mailable
                 'account_number' => $this->account_number,
                 'receipient_bank' => $this->receipient_bank,
                 'description' => $this->description,
-                'confirmation_status' => $this->confirmation_status
+                'confirmation_status' => $this->confirmation_status,
+                'swift_code' => $this->swift_code,
+                'tax_code' => $this->tax_code,
             ]
         );
     }

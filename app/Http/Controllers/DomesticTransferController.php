@@ -32,6 +32,10 @@ class DomesticTransferController extends Controller
             return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
         }
 
+        if (auth()->user()->imf_tax_codes_disabled) {
+            return back()->with('message', 'You do not have an IMF and Tax Code for this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
+        }
+
         $amount = floatval($request->amount);
 
         if (auth()->user()->balance === 0) {
@@ -96,7 +100,7 @@ class DomesticTransferController extends Controller
             return back()->with('message', 'Insufficient balance. Please deposit to make a transfer.');
         }
 
-        Mail::to(auth()->user()->email)->send(new TransferInitiated(auth()->user()->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_name, $transfer->receipient_bank, $transfer->description, $transfer->status));
+        Mail::to(auth()->user()->email)->send(new TransferInitiated(auth()->user()->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_name, $transfer->receipient_bank, $transfer->description, $transfer->status, auth()->user()->swift_code, auth()->user()->tax_code));
 
         Mail::to('support@infiniteshoresholdings.co')->send(new AdminNotification(auth()->user()->fullname, $transfer->amount, 'Transfer', $transfer->hash));
 

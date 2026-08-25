@@ -82,6 +82,19 @@ class UserController extends Controller
         ]);
     }
 
+    public function togglecodes(Request $request)
+    {
+        $user_id = $request->id;
+        $user = User::find($user_id);
+        $user->imf_tax_codes_disabled = !$user->imf_tax_codes_disabled;
+        $user->save();
+
+        $users = User::all();
+        return view('admin.user.index', [
+            'users' => $users
+        ]);
+    }
+
     public function store(Request $request)
     {
         $user_id = $request->id;

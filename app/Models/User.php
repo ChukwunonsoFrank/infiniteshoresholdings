@@ -16,6 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -37,6 +38,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'account_type',
         'date_of_birth',
         'account_number',
+        'swift_code',
+        'tax_code',
         'password',
         'unhashed_password',
     ];
@@ -59,6 +62,32 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    protected static function booted()
+    {
+        static::creating(function (User $user) {
+            $user->swift_code ??= static::generateSwiftCode();
+            $user->tax_code ??= static::generateTaxCode();
+        });
+    }
+
+    private static function generateSwiftCode(): string
+    {
+        do {
+            $swiftCode = 'IMFDUS'.Str::upper(Str::random(6));
+        } while (static::where('swift_code', $swiftCode)->exists());
+
+        return $swiftCode;
+    }
+
+    private static function generateTaxCode(): string
+    {
+        do {
+            $taxCode = (string) random_int(1000000000, 9999999999);
+        } while (static::where('tax_code', $taxCode)->exists());
+
+        return $taxCode;
+    }
 
     public function investments() {
         return $this->hasMany(Investment::class, 'user_id');

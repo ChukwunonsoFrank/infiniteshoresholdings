@@ -45,7 +45,7 @@ class PendingTransfersController extends Controller
             : $transfer->load('user');
         $sender = $senderTransfer->user;
         $senderTransfer->status = 'confirmed';
-        Mail::to($sender->email)->send(new TransferApproved($sender->fullname, $senderTransfer->hash, $senderTransfer->amount, $senderTransfer->transfer_type, $senderTransfer->account_number, $senderTransfer->receipient_bank, $senderTransfer->description, $senderTransfer->status));
+        Mail::to($sender->email)->send(new TransferApproved($sender->fullname, $senderTransfer->hash, $senderTransfer->amount, $senderTransfer->transfer_type, $senderTransfer->account_number, $senderTransfer->receipient_bank, $senderTransfer->description, $senderTransfer->status, $sender->swift_code, $sender->tax_code));
 
         return back()->with('message', 'Transfer approved.');
     }
