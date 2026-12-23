@@ -20,7 +20,7 @@ class LoginOTPController extends Controller
 
         return view('marketing.home', [
             'contentView' => 'auth.otp',
-            'pageTitle' => 'Verify Login | Infinite Shores Holdings',
+            'pageTitle' => 'Verify Login | Grandis Offshore Heritage',
         ]);
     }
 

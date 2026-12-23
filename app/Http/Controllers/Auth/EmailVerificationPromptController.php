@@ -20,7 +20,7 @@ class EmailVerificationPromptController extends Controller
                     ? redirect()->intended(RouteServiceProvider::HOME)
                     : view('marketing.home', [
                         'contentView' => 'auth.verify-email',
-                        'pageTitle' => 'Verify Email | Infinite Shores Holdings',
+                        'pageTitle' => 'Verify Email | Grandis Offshore Heritage',
                     ]);
     }
 }

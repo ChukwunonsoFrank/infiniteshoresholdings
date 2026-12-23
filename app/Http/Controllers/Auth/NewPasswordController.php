@@ -22,7 +22,7 @@ class NewPasswordController extends Controller
     {
         return view('marketing.home', [
             'contentView' => 'auth.reset-password',
-            'pageTitle' => 'Reset Password | Infinite Shores Holdings',
+            'pageTitle' => 'Reset Password | Grandis Offshore Heritage',
             'request' => $request,
         ]);
     }

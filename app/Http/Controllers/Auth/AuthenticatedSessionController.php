@@ -55,7 +55,7 @@ class AuthenticatedSessionController extends Controller
         }
 
         if ($user->otp_disabled === 1) {
-            return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
+            return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.co');
         }
 
         $otp = (string) random_int(100000, 999999);

@@ -17,7 +17,7 @@ class PasswordResetLinkController extends Controller
     {
         return view('marketing.home', [
             'contentView' => 'auth.forgot-password',
-            'pageTitle' => 'Forgot Password | Infinite Shores Holdings',
+            'pageTitle' => 'Forgot Password | Grandis Offshore Heritage',
         ]);
     }
 

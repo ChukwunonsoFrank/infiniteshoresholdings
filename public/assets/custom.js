@@ -51,7 +51,7 @@
        // --- MODIFICATION END ---
 
         // 5. Save the single-page PDF
-        pdf.save(`infiniteshores-payment-receipt-${Math.floor(Math.random() * 1000000)}.pdf`);
+        pdf.save(`grandis-offshore-heritage-payment-receipt-${Math.floor(Math.random() * 1000000)}.pdf`);
       });
   });
 })(jQuery); // End of use strict

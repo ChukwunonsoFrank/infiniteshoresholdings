@@ -105,11 +105,11 @@ document.addEventListener('DOMContentLoaded', function () {
         privacy: @json(route('marketing.privacy-policy')),
     };
     const destinations = {
-        'about infinite shores holdings': routes.about,
+        'about grandis offshore heritage': routes.about,
         'careers': routes.careers,
         'email us': routes.contact,
         'giving back': routes.giving,
-        'infinite shores holdings security™': routes.privacy,
+        'grandis offshore heritage security™': routes.privacy,
         'latest news': routes.news,
         'loan payments': routes.payments,
         'location': routes.contact,

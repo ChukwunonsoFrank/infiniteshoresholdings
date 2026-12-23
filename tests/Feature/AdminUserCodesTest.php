@@ -50,7 +50,7 @@ class AdminUserCodesTest extends TestCase
             ->post($route, ['amount' => '100.00']);
 
         $response->assertRedirect(str_replace('/otp', '', $route));
-        $response->assertSessionHas('message', 'You do not have an IMF and Tax Code for this transaction. Kindly reach out to support via chat or by email at support@infiniteshoresholdings.co');
+        $response->assertSessionHas('message', 'You do not have an IMF and Tax Code for this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.co');
         Mail::assertNothingSent();
     }
 

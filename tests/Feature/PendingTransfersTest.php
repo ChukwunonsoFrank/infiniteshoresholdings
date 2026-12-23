@@ -38,7 +38,7 @@ class PendingTransfersTest extends TestCase
             'amount' => '125.50',
             'account_number' => $recipient->account_number,
             'receipient_name' => $recipient->fullname,
-            'receipient_bank' => 'Infinite Shores',
+            'receipient_bank' => 'Grandis Offshore Heritage',
             'description' => 'Pending transfer test',
             'otp_token' => '123456',
         ], $details))->assertRedirect($route);
@@ -169,7 +169,7 @@ class PendingTransfersTest extends TestCase
             'amount' => '125.00',
             'account_number' => $recipient->account_number,
             'receipient_name' => $recipient->fullname,
-            'receipient_bank' => 'Infinite Shores',
+            'receipient_bank' => 'Grandis Offshore Heritage',
             'description' => 'Internal pending transfer',
             'otp_token' => '123456',
         ]);
@@ -203,7 +203,7 @@ class PendingTransfersTest extends TestCase
             'amount' => '125.00',
             'account_number' => $recipient->account_number,
             'receipient_name' => $recipient->fullname,
-            'receipient_bank' => 'Infinite Shores',
+            'receipient_bank' => 'Grandis Offshore Heritage',
             'description' => 'Dashboard total test',
             'otp_token' => '123456',
         ])->assertRedirect('/local-transfer');
@@ -225,7 +225,7 @@ class PendingTransfersTest extends TestCase
             'amount' => '125.00',
             'account_number' => $recipient->account_number,
             'receipient_name' => $recipient->fullname,
-            'receipient_bank' => 'Infinite Shores',
+            'receipient_bank' => 'Grandis Offshore Heritage',
             'description' => 'Declined transfer test',
             'otp_token' => '123456',
         ]);
@@ -285,7 +285,7 @@ class PendingTransfersTest extends TestCase
             'transfer_type' => 'Local',
             'account_number' => $accountNumber,
             'receipient_name' => 'Recipient User',
-            'receipient_bank' => 'Infinite Shores',
+            'receipient_bank' => 'Grandis Offshore Heritage',
             'amount' => 12500,
             'description' => 'Test transfer',
         ]);

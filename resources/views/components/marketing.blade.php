@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Secure personal and business banking from Infinite Shores Holdings.">
-    <title>{{ $title }} | Infinite Shores Holdings</title>
+    <meta name="description" content="Secure personal and business banking from Grandis Offshore Heritage.">
+    <title>{{ $title }} | Grandis Offshore Heritage</title>
     <link rel="stylesheet" href="{{ asset('keydek/bank-pro/use.typekit.net/ehc6rvq.css') }}">
     <link rel="stylesheet" href="{{ asset('keydek/bank-pro/css/main0338.css') }}">
     <link rel="stylesheet" href="{{ asset('keydek/marketing.css') }}">
@@ -36,9 +36,9 @@
 </head>
 <body>
 <header class="ish-header">
-    <div class="ish-top"><a href="mailto:support@infiniteshoresholdings.co">support@infiniteshoresholdings.co</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
+    <div class="ish-top"><a href="mailto:support@grandisoffshoreheritage.co">support@grandisoffshoreheritage.co</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
     <div class="ish-nav">
-        <a href="{{ route('home') }}" class="ish-logo"><img src="{{ asset('assets/img/logo-1.png') }}" alt="Infinite Shores Holdings"></a>
+        <a href="{{ route('home') }}" class="ish-logo"><img src="{{ asset('assets/img/logo-1.png') }}" alt="Grandis Offshore Heritage"></a>
         <button class="ish-menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
         <nav id="site-nav" aria-label="Primary navigation">
             <a href="{{ route('marketing.bank') }}">Bank</a><a href="{{ route('marketing.save') }}">Save</a><a href="{{ route('marketing.borrow') }}">Borrow</a><a href="{{ route('marketing.invest') }}">Invest</a><a href="{{ route('marketing.business-banking') }}">Business</a><a href="{{ route('marketing.learn-and-plan') }}">Learn &amp; Plan</a><a href="{{ route('marketing.about-us') }}">About</a>
@@ -49,11 +49,11 @@
 <main>{{ $slot }}</main>
 <section class="ish-prefooter"><h2>Ready to move your finances forward?</h2><p>Open an account or talk with our support team today.</p><button class="ish-primary" data-modal="register">Open an Account</button> <a class="ish-button" href="{{ route('marketing.customer-support') }}">Contact Us</a></section>
 <footer class="ish-footer">
- <div><img src="{{ asset('assets/img/white-logo.png') }}" alt="Infinite Shores Holdings"><p>Premium financial services for clients around the globe.</p></div>
+ <div><img src="{{ asset('assets/img/white-logo.png') }}" alt="Grandis Offshore Heritage"><p>Premium financial services for clients around the globe.</p></div>
  <div><h3>Banking</h3><a href="{{ route('marketing.checking-accounts') }}">Checking Accounts</a><a href="{{ route('marketing.credit-cards') }}">Credit Cards</a><a href="{{ route('marketing.certificates') }}">Certificates</a><a href="{{ route('marketing.payments') }}">Payments</a></div>
  <div><h3>Company</h3><a href="{{ route('marketing.about-us') }}">About Us</a><a href="{{ route('marketing.careers') }}">Careers</a><a href="{{ route('marketing.giving-back') }}">Giving Back</a><a href="{{ route('marketing.news') }}">News</a></div>
  <div><h3>Support</h3><a href="{{ route('marketing.customer-support') }}">Customer Support</a><a href="{{ route('marketing.faqs') }}">FAQs</a><a href="{{ route('marketing.privacy-policy') }}">Privacy &amp; Security</a></div>
- <p class="ish-copy">&copy; {{ date('Y') }} Infinite Shores Holdings. All rights reserved.</p>
+ <p class="ish-copy">&copy; {{ date('Y') }} Grandis Offshore Heritage. All rights reserved.</p>
 </footer>
 
 <div class="ish-modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden><div class="ish-modal-card"><button class="ish-close" type="button" aria-label="Close">&times;</button><h2 id="login-title">Online Banking Login</h2><p>Welcome back. Access your account securely.</p>

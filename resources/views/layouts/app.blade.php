@@ -8,10 +8,10 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
 
-    <title>InfiniteShoresHoldings - Dashboard</title>
+    <title>Grandis Offshore Heritage - Dashboard</title>
 
     <meta name="description"
-        content=" InfiniteShoresHoldings provide expert financial guidance, investment solutions, and personalized strategies to help you achieve your goals. Partner with us for a secure and prosperous tomorrow.">
+        content=" Grandis Offshore Heritage provide expert financial guidance, investment solutions, and personalized strategies to help you achieve your goals. Partner with us for a secure and prosperous tomorrow.">
     <meta name="keywords"
         content="Financial services, Investment strategies, Wealth management, Retirement planning, Financial advice, Portfolio diversification, Tax planning, Asset allocation, Personal finance, Financial education">
 
@@ -231,7 +231,7 @@
                                 <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
                                     data-bs-toggle="dropdown">
                                     <div class="avatar avatar-online">
-                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
+                                        <img src="{{ auth()->user()->profile_picture ? 'https://grandisoffshoreheritage.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
                                             alt="" class="rounded-circle">
                                     </div>
                                 </a>
@@ -241,7 +241,7 @@
                                             <div class="d-flex">
                                                 <div class="flex-shrink-0 me-3">
                                                     <div class="avatar avatar-online">
-                                                        <img src="{{ auth()->user()->profile_picture ? 'https://infiniteshoresholdings.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
+                                                        <img src="{{ auth()->user()->profile_picture ? 'https://grandisoffshoreheritage.co/storage/' . auth()->user()->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}"
                                                             alt="" class="rounded-circle">
                                                     </div>
                                                 </div>

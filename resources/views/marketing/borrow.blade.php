@@ -20,7 +20,7 @@
         <meta property="og:url" content="{{ route('home') }}">
         <meta property="og:image" content="{{ asset('assets/img/logo-1.png') }}">
         <meta name="twitter:card" content="summary"><!-- leave as-is -->
-        <meta name="twitter:site" content="@Infinite Shores Holdings">
+        <meta name="twitter:site" content="@GrandisOffshoreHeritage">
         <!-- replace w/Twitter handle for organization -->
         <meta name="twitter:url" content="/">
         <meta name="twitter:title" content="Borrow | Mobile Banking, Credit Cards, Mortgages, Auto Loan">
@@ -34,8 +34,8 @@
         <link rel="shortcut icon" href="{{ asset('assets/img/logo-1.png') }}">
 
         <!-- Start SmartBanner configuration -->
-        <meta name="smartbanner:title" content="Infinite Shores Holdings">
-        <meta name="smartbanner:author" content="Infinite Shores Holdings">
+        <meta name="smartbanner:title" content="Grandis Offshore Heritage">
+        <meta name="smartbanner:author" content="Grandis Offshore Heritage">
         <meta name="smartbanner:price" content="Free">
         <meta name="smartbanner:price-suffix-apple" content=" - On the App Store">
         <meta name="smartbanner:price-suffix-google" content=" - In Google Play">
@@ -66,8 +66,8 @@
         "copyrightYear": "2026",
         "sourceOrganization": {
         "@type": "Organization",
-        "name": "Infinite Shores Holdings",
-        "alternateName": "Infinite Shores Holdings - Borrow",
+        "name": "Grandis Offshore Heritage",
+        "alternateName": "Grandis Offshore Heritage - Borrow",
         "logo": "{{ asset('assets/img/logo-1.png') }}",
         "url": "{{ route('home') }}",
         "location" : {
@@ -79,9 +79,9 @@
         }
         },
         "sameAs": [
-        "https://www.facebook.com/Infinite Shores Holdings",
-        "https://twitter.com/Infinite Shores Holdings",
-        "https://www.linkedin.com/company/Infinite Shores Holdings"
+        "https://www.facebook.com/GrandisOffshoreHeritage",
+        "https://twitter.com/GrandisOffshoreHeritage",
+        "https://www.linkedin.com/company/grandis-offshore-heritage"
         ],
         "potentialAction": {
         "@type": "SearchAction",
@@ -108,7 +108,7 @@
                     <a href="{{ route('home') }}" class="l-header__logo"><img
                             src="{{ asset('assets/img/logo-1.png') }}" width="200px" /><span
                             class="u-visuallyhidden">
-                            Infinite Shores Holdings                        </span></a>
+                            Grandis Offshore Heritage                        </span></a>
 
                     <div class="l-header__action js-header-action">
                         <ul class="l-header__action__l1 l-header__action__desktop">
@@ -220,7 +220,7 @@
                                                 <div class="nav-primary__flyout-nav-title h4 l-mb-1">Bank</div>
                                                 <ul class="nav-primary__l2">
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="#" class="nav-primary__l2-item-link js-header-login-toggle" data-open="header-login">Infinite Shores Holdings Accounts</a>
+                                                            <a href="#" class="nav-primary__l2-item-link js-header-login-toggle" data-open="header-login">Grandis Offshore Heritage Accounts</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
                                                             <a href="{{ route('marketing.credit-cards') }}" class="nav-primary__l2-item-link">Credit Cards</a>
@@ -229,7 +229,7 @@
                                                             <a href="{{ route('marketing.bank') }}" class="nav-primary__l2-item-link">Online &amp; Mobile Banking</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.about-us') }}" class="nav-primary__l2-item-link">Why Bank with Infinite Shores Holdings?</a>
+                                                            <a href="{{ route('marketing.about-us') }}" class="nav-primary__l2-item-link">Why Bank with Grandis Offshore Heritage?</a>
                                                         </li>
                                                 </ul>
                                             </div>
@@ -256,29 +256,29 @@
                                                 <div class="nav-primary__flyout-nav-title h4 l-mb-1">Save</div>
                                                 <ul class="nav-primary__l2">
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#HighYielSavings" class="nav-primary__l2-item-link">Infinite Shores Holdings High Yield Savings</a>
+                                                            <a href="{{ route('marketing.save') }}#HighYielSavings" class="nav-primary__l2-item-link">Grandis Offshore Heritage High Yield Savings</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#StarSavings" class="nav-primary__l2-item-link">Infinite Shores Holdings Star Savings</a>
+                                                            <a href="{{ route('marketing.save') }}#StarSavings" class="nav-primary__l2-item-link">Grandis Offshore Heritage Star Savings</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#Certificates" class="nav-primary__l2-item-link">Infinite Shores Holdings Certificates</a>
+                                                            <a href="{{ route('marketing.save') }}#Certificates" class="nav-primary__l2-item-link">Grandis Offshore Heritage Certificates</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#HolidayClub" class="nav-primary__l2-item-link">Infinite Shores Holdings Holiday Club &amp; Auxiliary Savings</a>
+                                                            <a href="{{ route('marketing.save') }}#HolidayClub" class="nav-primary__l2-item-link">Grandis Offshore Heritage Holiday Club &amp; Auxiliary Savings</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#KidsClub" class="nav-primary__l2-item-link">Infinite Shores Holdings Kids Club</a>
+                                                            <a href="{{ route('marketing.save') }}#KidsClub" class="nav-primary__l2-item-link">Grandis Offshore Heritage Kids Club</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.save') }}#MoneyMarket" class="nav-primary__l2-item-link">Infinite Shores Holdings Money Market</a>
+                                                            <a href="{{ route('marketing.save') }}#MoneyMarket" class="nav-primary__l2-item-link">Grandis Offshore Heritage Money Market</a>
                                                         </li>
                                                 </ul>
                                             </div>
 
                                             <div class="nav-primary__flyout-feature">
                                                     
-                                                    <span class="nav-primary__flyout-feature-title h4 u-block" id="feature-title-1">Infinite Shores Holdings Certificates </span>
+                                                    <span class="nav-primary__flyout-feature-title h4 u-block" id="feature-title-1">Grandis Offshore Heritage Certificates </span>
                                                     <div class="nav-primary__flyout-feature-desc l-mb-1">
                                                         <div class="rtf rtf--compact">
                                                             <p>Build your savings with a low-risk, fixed rate.* Additional terms apply.</p>
@@ -298,22 +298,22 @@
                                                 <div class="nav-primary__flyout-nav-title h4 l-mb-1">Borrow</div>
                                                 <ul class="nav-primary__l2">
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#creditcard" class="nav-primary__l2-item-link">Infinite Shores Holdings Credit Cards</a>
+                                                            <a href="{{ route('marketing.borrow') }}#creditcard" class="nav-primary__l2-item-link">Grandis Offshore Heritage Credit Cards</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#mortgage" class="nav-primary__l2-item-link">Infinite Shores Holdings Mortgage and Home Loan Center</a>
+                                                            <a href="{{ route('marketing.borrow') }}#mortgage" class="nav-primary__l2-item-link">Grandis Offshore Heritage Mortgage and Home Loan Center</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#personal" class="nav-primary__l2-item-link">Infinite Shores Holdings Personal Loans</a>
+                                                            <a href="{{ route('marketing.borrow') }}#personal" class="nav-primary__l2-item-link">Grandis Offshore Heritage Personal Loans</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#auto" class="nav-primary__l2-item-link">Infinite Shores Holdings Auto &amp; Motorcycle Loans</a>
+                                                            <a href="{{ route('marketing.borrow') }}#auto" class="nav-primary__l2-item-link">Grandis Offshore Heritage Auto &amp; Motorcycle Loans</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#refinance" class="nav-primary__l2-item-link">Infinite Shores Holdings Auto Refinance</a>
+                                                            <a href="{{ route('marketing.borrow') }}#refinance" class="nav-primary__l2-item-link">Grandis Offshore Heritage Auto Refinance</a>
                                                         </li>
                                                         <li class="nav-primary__l2-item">
-                                                            <a href="{{ route('marketing.borrow') }}#student" class="nav-primary__l2-item-link">Infinite Shores Holdings Student Loans</a>
+                                                            <a href="{{ route('marketing.borrow') }}#student" class="nav-primary__l2-item-link">Grandis Offshore Heritage Student Loans</a>
                                                         </li>
                                                 </ul>
                                             </div>
@@ -322,7 +322,7 @@
                                                     <span class="nav-primary__flyout-feature-title h4 u-block" id="feature-title-2">0% Intro APR* for 15 Months </span>
                                                     <div class="nav-primary__flyout-feature-desc l-mb-1">
                                                         <div class="rtf rtf--compact">
-                                                            <p>Pay no interest until 2027 on all purchases with a new credit card from Infinite Shores Holdings.</p>
+                                                            <p>Pay no interest until 2027 on all purchases with a new credit card from Grandis Offshore Heritage.</p>
                                                         </div>
                                                     </div>
                                                                 <a href="{{ route('marketing.borrow') }}#creditcard" class="nav-primary__flyout-feature-cta" aria-labelledby="feature-title-2">Learn More</a>
@@ -404,7 +404,7 @@
                                                     <span class="nav-primary__flyout-feature-title h4 u-block" id="feature-title-4">Let’s Navigate Medicare Together</span>
                                                     <div class="nav-primary__flyout-feature-desc l-mb-1">
                                                         <div class="rtf rtf--compact">
-                                                            <p>Infinite Shores Holdings offers dedicated Medicare Specialists to help you better prepare and understand your Medicare options. </p>
+                                                            <p>Grandis Offshore Heritage offers dedicated Medicare Specialists to help you better prepare and understand your Medicare options. </p>
                                                         </div>
                                                     </div>
                                                                 <a href="{{ route('marketing.about-us') }}" class="nav-primary__flyout-feature-cta" aria-labelledby="feature-title-4">Learn More</a>
@@ -440,7 +440,7 @@
                                                     <span class="nav-primary__flyout-feature-title h4 u-block" id="feature-title-5">Looking For Ways to Grow Your Nest Egg?</span>
                                                     <div class="nav-primary__flyout-feature-desc l-mb-1">
                                                         <div class="rtf rtf--compact">
-                                                            <p>When it comes to saving wisely and investing for your future, Infinite Shores Holdings has plenty of great options to help you reach your goals. </p>
+                                                            <p>When it comes to saving wisely and investing for your future, Grandis Offshore Heritage has plenty of great options to help you reach your goals. </p>
                                                         </div>
                                                     </div>
                                                                 <a href="{{ route('marketing.bank') }}" class="nav-primary__flyout-feature-cta" aria-labelledby="feature-title-5">Learn More</a>
@@ -513,12 +513,12 @@
                                     Customer Service
                                 </p>
                                 <p class="l-header__nav-contacts__item-cta">
-                                    <a href="mailto:support@infiniteshoresholdings.co">
+                                    <a href="mailto:support@grandisoffshoreheritage.co">
                                         <span class="icon">
                                             <img src="{{ asset('keydek/bank-pro/icons/footer-icons/call-citadel-credit-union.svg') }}"
                                                 width="15" height="15" alt="">
                                         </span>
-                                        support@infiniteshoresholdings.co                                    </a>
+                                        support@grandisoffshoreheritage.co                                    </a>
                                 </p>
                             </div>
                         </div>
@@ -571,7 +571,7 @@
                             <div class='sub-hero-content-inner'>
                                 <p class="sub-hero__title mb-1">Loans & Lines of Credit</p>
                                 <p class='sub-hero__teaser p'>
-                                    Infinite Shores Holdings’s range of
+                                    Grandis Offshore Heritage’s range of
                                     lending products makes it easy to access the money you need, when you need it.
                                 </p>
                             </div>
@@ -604,7 +604,7 @@
                             <a name="learnmore"></a>
                             <p>Enjoy low rates on all our loan products. Business or personal, one-time or
                                 ongoing&mdash;
-                                Infinite Shores Holdings is here to support
+                                Grandis Offshore Heritage is here to support
                                 all your financing needs. Whether looking for the best auto loan rates, low interest
                                 personal loans or our current mortgage interest rates, we're here to help!
                             </p>
@@ -616,11 +616,11 @@
                                 <div class="tiles__inner js-tile-group">
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="creditcard">
                                         <h3 class="tile__heading">
-                                            Infinite Shores Holdings Credit
+                                            Grandis Offshore Heritage Credit
                                             Cards
                                         </h3>
                                         <p class="tile__body">Compare the features of
-                                            Infinite Shores Holdings's
+                                            Grandis Offshore Heritage's
                                             credit cards to find the one that offers you the convenience, rewards, and
                                             low rates that meet your everyday needs. Learn More.
                                         </p>
@@ -628,13 +628,13 @@
                                     </a>
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="mortgage">
                                         <h3 class="tile__heading">Get a
-                                            Infinite Shores Holdings                                            Mortgage or Home Equity Loan
+                                            Grandis Offshore Heritage                                            Mortgage or Home Equity Loan
                                         </h3>
                                         <p class="tile__body">Whether you're buying or refinancing or looking to take
                                             advantage of the equity in your home,
-                                            Infinite Shores Holdings is here
+                                            Grandis Offshore Heritage is here
                                             to help. Visit
-                                            Infinite Shores Holdings&rsquo;s
+                                            Grandis Offshore Heritage&rsquo;s
                                             Home Loan Center today!
                                         </p>
 
@@ -642,7 +642,7 @@
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="personal">
                                         <h3 class="tile__heading">Personal Loans</h3>
                                         <p class="tile__body">Finding the money you need is simple with
-                                            Infinite Shores Holdings&rsquo;s
+                                            Grandis Offshore Heritage&rsquo;s
                                             personal borrowing options. Choose from a personal loan or a line of credit.
                                             Compare the features to see which is right for you.
                                         </p>
@@ -651,16 +651,16 @@
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}">
                                         <h3 class="tile__heading">Payment Protection</h3>
                                         <p class="tile__body">
-                                            Infinite Shores Holdings                                            safeguards you and your family with our Member&rsquo;s Choice&trade;
+                                            Grandis Offshore Heritage                                            safeguards you and your family with our Member&rsquo;s Choice&trade;
                                             Borrower Security. Learn more about this valuable benefit.
                                         </p>
 
                                     </a>
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="auto">
                                         <h3 class="tile__heading">Auto Loans From
-                                            Infinite Shores Holdings                                        </h3>
+                                            Grandis Offshore Heritage                                        </h3>
                                         <p class="tile__body">
-                                            Infinite Shores Holdings offers
+                                            Grandis Offshore Heritage offers
                                             some of the lowest rates on car loans in the area. View our car loan and
                                             refinance rates, estimate your payment with our calculator, and get
                                             pre-approved.
@@ -670,7 +670,7 @@
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="refinance">
                                         <h3 class="tile__heading">Auto Refinance</h3>
                                         <p class="tile__body">Looking to refinance your auto loan?
-                                            Infinite Shores Holdings offers
+                                            Grandis Offshore Heritage offers
                                             some of the most competitive rates in the area. Use our auto refinance
                                             calculator below to understand your new monthly payment.
                                         </p>
@@ -678,9 +678,9 @@
                                     </a>
                                     <a class="tile js-tile tile--link" href="{{ route('marketing.borrow') }}" id="student">
                                         <h3 class="tile__heading">Student Loans From
-                                            Infinite Shores Holdings                                        </h3>
+                                            Grandis Offshore Heritage                                        </h3>
                                         <p class="tile__body">
-                                            Infinite Shores Holdings has
+                                            Grandis Offshore Heritage has
                                             partnered with Sallie Mae to offer the Smart Option Student Loan&reg; and
                                             the Parent Loan for families to finance higher education expenses not
                                             covered by scholarships and federal loans.
@@ -721,7 +721,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--phone"
-                        href="mailto:support@infiniteshoresholdings.co">support@infiniteshoresholdings.co</a></h2>
+                        href="mailto:support@grandisoffshoreheritage.co">support@grandisoffshoreheritage.co</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Customer Service</h3>
             </div>
         </div>
@@ -730,7 +730,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--video"
-                        href="mailto:support@infiniteshoresholdings.co">Video
+                        href="mailto:support@grandisoffshoreheritage.co">Video
                         Connect</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Chat Virtually</h3>
             </div>
@@ -746,11 +746,11 @@
                         <div class='l-footer__about'>
                             <div class='footer-about'>
                                 <h2 class="footer-about__header">Building Strength Together</h2>
-                                <p class="footer-about__info"><span>Infinite Shores Holdings is a not-for-profit credit union bank built on
+                                <p class="footer-about__info"><span>Grandis Offshore Heritage is a not-for-profit credit union bank built on
                                         the unshakeable promise to serve those who work every day to build a better
                                         future for us all. For over 80 years, we&rsquo;ve delivered a breadth of
                                         financial services, expert guidance, and innovative tools to help strengthen and
-                                        grow businesses, families, and our local communities. We are your Infinite Shores Holdings, and
+                                        grow businesses, families, and our local communities. We are your Grandis Offshore Heritage, and
                                         we are Building Strength Together.</span></p>
                             </div>
                         </div>
@@ -760,7 +760,7 @@
                                 <div class="footer-nav__col1">
                                     <ul class='footer-nav__links'>
                                         <li class='footer-nav__item'><a href='#'
-                                                class='footer-nav__link'>About Infinite Shores Holdings</a></li>
+                                                class='footer-nav__link'>About Grandis Offshore Heritage</a></li>
                                         <li class='footer-nav__item'><a href='{{ route('marketing.about-us') }}'
                                                 class='footer-nav__link'>Who we are</a></li>
                                         <li class='footer-nav__item'><a href='{{ route('marketing.customer-support') }}'
@@ -786,7 +786,7 @@
                                                 class='footer-nav__link'>Giving Back</a></li>
                                         <li class='footer-nav__item'><a
                                                 href='{{ route('marketing.giving-back') }}'
-                                                class='footer-nav__link'>Infinite Shores Holdings Charity</a></li>
+                                                class='footer-nav__link'>Grandis Offshore Heritage Charity</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -805,14 +805,14 @@
                                             class='footer-services__nav-link'>Referral Service</a></li>
                                     <li class='footer-services__nav-item'><a
                                             href='#'
-                                            class='footer-services__nav-link'>Infinite Shores Holdings Security<sup>&trade;</sup></a></li>
+                                            class='footer-services__nav-link'>Grandis Offshore Heritage Security<sup>&trade;</sup></a></li>
                                     
                                     <li class='footer-services__nav-item'><a
-                                            href='mailto:support@infiniteshoresholdings.co'
+                                            href='mailto:support@grandisoffshoreheritage.co'
                                             class='footer-services__nav-link'>Email Us</a></li>
                                 </ul>
                                 <img src="{{ asset('assets/img/logo-1.png') }}"
-                                     width="255" alt="Infinite Shores Holdings New Logo" />
+                                     width="255" alt="Grandis Offshore Heritage New Logo" />
                                      <hr>
                                      <div class="footer-nav__col1">
                                     <ul class='footer-nav__links'>
@@ -844,7 +844,7 @@ Church Street, George Town, Cayman Island.</a></li>
                             <a href="{{ route('marketing.borrow') }}"
                                 target="_blank"><img
                                     src="{{ asset('keydek/bank-pro/blue-seal-200-42-bbb-80015515.png') }}"
-                                    style="border: 0;" alt="Infinite Shores Holdings BBB Business Review" /></a>
+                                    style="border: 0;" alt="Grandis Offshore Heritage BBB Business Review" /></a>
                             <a href='#'
                                 class='footer-site-links__ncua-link footer-site-links__ncua-link--lender'><img
                                     src='{{ asset('keydek/bank-pro/images/assets/ncua-lender.png') }}' alt='Lender'></a>
