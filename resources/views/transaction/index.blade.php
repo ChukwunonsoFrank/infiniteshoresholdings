@@ -28,43 +28,37 @@
                                             </tr>
                                         </thead>
                                         <tbody class="text-capitalize">
-                                            @if (count($deposits) >= 1 || count($transfers) >= 1)
-                                                @foreach ($deposits as $deposit)
-                                                    <tr onclick="window.location.href='/transactions/{{ $deposit->hash }}'"
+                                            @if ($transactions->isNotEmpty())
+                                                @foreach ($transactions as $transaction)
+                                                    <tr onclick="window.location.href='/transactions/{{ $transaction->hash }}'"
                                                         style="cursor:pointer;">
-                                                        <td style="font-size: 13px;">{{ $deposit->created_at }}</td>
-                                                        <td style="font-size: 13px;">{{ $deposit->hash }}</td>
-                                                        <td style="font-size: 13px;">Deposit</td>
-                                                        <td style="font-size: 13px;">${{ $deposit->amount / 100 }}</td>
+                                                        <td style="font-size: 13px;">{{ $transaction->created_at }}</td>
+                                                        <td style="font-size: 13px;">{{ $transaction->hash }}</td>
+                                                        @if ($transaction instanceof \App\Models\Deposit)
+                                                            <td style="font-size: 13px;">Deposit</td>
+                                                        @else
+                                                            <td style="font-size: 13px;">{{ $transaction->transaction_type }}</td>
+                                                        @endif
+                                                        <td style="font-size: 13px;">${{ $transaction->amount / 100 }}</td>
                                                         <td style="font-size: 13px;">
-                                                            @if ($deposit->confirmation_status === 'pending')
-                                                                <div class="badge small bg-danger">
-                                                                    {{ $deposit->confirmation_status }}
-                                                                </div>
-                                                            @endif
-                                                            @if ($deposit->confirmation_status === 'confirmed')
+                                                            @if ($transaction instanceof \App\Models\Deposit)
+                                                                @if ($transaction->confirmation_status === 'pending')
+                                                                    <div class="badge small bg-danger">
+                                                                        {{ $transaction->confirmation_status }}
+                                                                    </div>
+                                                                @endif
+                                                                @if ($transaction->confirmation_status === 'confirmed')
+                                                                    <div class="badge small bg-success">
+                                                                        {{ $transaction->confirmation_status }}
+                                                                    </div>
+                                                                @endif
+                                                            @else
                                                                 <div class="badge small bg-success">
-                                                                    {{ $deposit->confirmation_status }}
+                                                                    {{ $transaction->status }}
                                                                 </div>
                                                             @endif
                                                         </td>
-                                                        <td style="font-size: 13px;">{{ $deposit->description }}</td>
-                                                    </tr>
-                                                @endforeach
-
-                                                @foreach ($transfers as $transfer)
-                                                    <tr onclick="window.location.href='/transactions/{{ $transfer->hash }}'"
-                                                        style="cursor:pointer;">
-                                                        <td style="font-size: 13px;">{{ $transfer->created_at }}</td>
-                                                        <td style="font-size: 13px;">{{ $transfer->hash }}</td>
-                                                        <td style="font-size: 13px;">{{ $transfer->transaction_type }}</td>
-                                                        <td style="font-size: 13px;">${{ $transfer->amount / 100 }}</td>
-                                                        <td style="font-size: 13px;">
-                                                            <div class="badge small bg-success">
-                                                                {{ $transfer->status }}
-                                                            </div>
-                                                        </td>
-                                                        <td style="font-size: 13px;">{{ $transfer->description }}</td>
+                                                        <td style="font-size: 13px;">{{ $transaction->description }}</td>
                                                     </tr>
                                                 @endforeach
                                             @else

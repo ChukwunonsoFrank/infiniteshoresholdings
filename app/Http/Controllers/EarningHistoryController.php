@@ -18,7 +18,7 @@ class EarningHistoryController extends Controller
     }
 
     public function index() {
-        $matured_investments = Investment::where('user_id', auth()->user()->id)->where('matured', true)->where('paid', true)->get();
+        $matured_investments = Investment::where('user_id', auth()->user()->id)->where('matured', true)->where('paid', true)->latest()->get();
         $total_earnings = $this->add_earnings($matured_investments);
         return view('earning-history.index', [
             'total_earnings' => $total_earnings,

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Mail;
 class DepositController extends Controller
 {
     public function index() {
-        $pending_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->get();
+        $pending_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->latest()->get();
         return view('deposit.index', [
             'pending_deposits' => $pending_deposits
         ]);
@@ -47,7 +47,7 @@ class DepositController extends Controller
 
         Mail::to(auth()->user()->email)->send(new DepositCreated(auth()->user()->fullname, $deposit->amount, $deposit->payment_method, $deposit->payment_hash, $deposit->hash, $deposit->confirmation_status));
 
-        Mail::to('support@grandisoffshoreheritage.co')->send(new AdminNotification(auth()->user()->fullname, $deposit->amount, 'Deposit', $deposit->hash));
+        Mail::to('support@grandisoffshoreheritage.com')->send(new AdminNotification(auth()->user()->fullname, $deposit->amount, 'Deposit', $deposit->hash));
 
         return redirect('/deposit')->with('message', 'Deposit initiated successfully. You will receive an email when your transaction has been confirmed.');
     }

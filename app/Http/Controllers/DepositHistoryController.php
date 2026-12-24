@@ -18,7 +18,7 @@ class DepositHistoryController extends Controller
 
     public function pending()
     {
-        $pending_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->get();
+        $pending_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->latest()->get();
         $total_pending = $this->add_deposits($pending_deposits);
         return view('deposit-history.pending', [
             'pending_deposits' => $pending_deposits,
@@ -28,7 +28,7 @@ class DepositHistoryController extends Controller
 
     public function approved()
     {
-        $approved_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'confirmed')->get();
+        $approved_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'confirmed')->latest()->get();
         $total_approved = $this->add_deposits($approved_deposits);
         return view('deposit-history.approved', [
             'approved_deposits' => $approved_deposits,
@@ -38,7 +38,7 @@ class DepositHistoryController extends Controller
 
     public function cancelled()
     {
-        $cancelled_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'cancelled')->get();
+        $cancelled_deposits = Deposit::where('user_id', auth()->user()->id)->where('confirmation_status', 'cancelled')->latest()->get();
         $total_cancelled = $this->add_deposits($cancelled_deposits);
         return view('deposit-history.cancelled', [
             'cancelled_deposits' => $cancelled_deposits,

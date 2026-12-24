@@ -18,7 +18,7 @@ class WithdrawalHistoryController extends Controller
 
     public function pending()
     {
-        $pending_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->get();
+        $pending_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'pending')->latest()->get();
         $total_pending = $this->add_withdrawals($pending_withdrawals);
         return view('withdrawal-history.pending', [
             'pending_withdrawals' => $pending_withdrawals,
@@ -28,7 +28,7 @@ class WithdrawalHistoryController extends Controller
 
     public function approved()
     {
-        $approved_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'confirmed')->get();
+        $approved_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'confirmed')->latest()->get();
         $total_approved = $this->add_withdrawals($approved_withdrawals);
         return view('withdrawal-history.approved', [
             'approved_withdrawals' => $approved_withdrawals,
@@ -38,7 +38,7 @@ class WithdrawalHistoryController extends Controller
 
     public function cancelled()
     {
-        $cancelled_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'cancelled')->get();
+        $cancelled_withdrawals = Withdrawal::where('user_id', auth()->user()->id)->where('confirmation_status', 'cancelled')->latest()->get();
         $total_cancelled = $this->add_withdrawals($cancelled_withdrawals);
         return view('withdrawal-history.cancelled', [
             'cancelled_withdrawals' => $cancelled_withdrawals,

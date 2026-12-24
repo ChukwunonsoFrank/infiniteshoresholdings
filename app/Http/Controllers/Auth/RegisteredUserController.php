@@ -83,7 +83,7 @@ class RegisteredUserController extends Controller
             $user->email,
         ));
 
-        Mail::to('support@grandisoffshoreheritage.co')->send(
+        Mail::to('support@grandisoffshoreheritage.com')->send(
             new NewUserRegistered($user->fullname, $user->email),
         );
 

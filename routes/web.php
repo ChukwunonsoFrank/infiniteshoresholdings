@@ -171,7 +171,7 @@ Route::middleware('admin')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::get('/profile/password', [ProfileController::class, 'show_password'])->name('profile.password');
-    Route::post('/profile/profile-picture', [ProfileController::class, 'profile_picture']);
+    Route::post('/profile/profile-picture', [ProfileController::class, 'profile_picture'])->name('profile.picture');
     Route::post('/profile/personal', [ProfileController::class, 'personal']);
     Route::post('/profile/password', [ProfileController::class, 'password']);
     Route::post('/profile/contact', [ProfileController::class, 'contact']);

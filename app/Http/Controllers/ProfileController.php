@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -78,18 +79,33 @@ class ProfileController extends Controller
 
     public function profile_picture(Request $request)
     {
-        $user_id = auth()->user()->id;
+        $request->validate([
+            'profile_picture' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png', 'max:4096'],
+        ], [
+            'profile_picture.required' => 'Please choose an image to upload.',
+            'profile_picture.uploaded' => 'The image could not be uploaded. Please choose an image under 4MB.',
+            'profile_picture.image' => 'The file must be a valid image (JPEG, JPG or PNG).',
+            'profile_picture.mimes' => 'Only JPEG, JPG or PNG images are allowed.',
+            'profile_picture.max' => 'The image may not be larger than 4MB.',
+        ]);
 
+        $user = $request->user();
+        $previous_picture = $user->profile_picture;
         $profile_picture_path = $request->file('profile_picture')->store('profile_picture', 'public');
 
-        User::where('id', $user_id)->update([
-            'profile_picture' => $profile_picture_path
-        ]);
+        if (! $profile_picture_path) {
+            return back()->withErrors([
+                'profile_picture' => 'We could not save your image. Please try again.',
+            ]);
+        }
 
-        $user = User::where('id', $user_id)->first();
-        
-        return view('profile.edit', [
-            'user' => $user,
-        ]);
+        $user->profile_picture = $profile_picture_path;
+        $user->save();
+
+        if ($previous_picture && $previous_picture !== $profile_picture_path) {
+            Storage::disk('public')->delete($previous_picture);
+        }
+
+        return redirect()->route('profile.edit')->with('message', 'Profile picture updated successfully.');
     }
 }

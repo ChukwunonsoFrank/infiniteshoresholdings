@@ -210,7 +210,7 @@ body, table, td, p, a, li, blockquote {
 								<table cellpadding="0" cellspacing="0" border="0" align="center" role="presentation">
 								<tr>
 									<td align="left">
-										<img src="https://grandisoffshoreheritage.co/assets/img/logo-1.png" alt="Logo" class="Logo" width="120">
+										<img src="https://grandisoffshoreheritage.com/assets/img/logo-1.png" alt="Logo" class="Logo" width="120">
 									</td>
 								</tr>
 								</table>

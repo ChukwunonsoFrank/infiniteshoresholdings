@@ -29,11 +29,11 @@ class DomesticTransferController extends Controller
         }
 
         if (auth()->user()->otp_disabled === 1) {
-            return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.co');
+            return back()->with('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.com');
         }
 
         if (auth()->user()->imf_tax_codes_disabled) {
-            return back()->with('message', 'You do not have an IMF and Tax Code for this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.co');
+            return back()->with('message', 'You do not have an IMF and Tax Code for this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.com');
         }
 
         $amount = floatval($request->amount);
@@ -102,7 +102,7 @@ class DomesticTransferController extends Controller
 
         Mail::to(auth()->user()->email)->send(new TransferInitiated(auth()->user()->fullname, $transfer->hash, $transfer->amount, $transfer->transfer_type, $transfer->account_number, $transfer->receipient_name, $transfer->receipient_bank, $transfer->description, $transfer->status, auth()->user()->swift_code, auth()->user()->tax_code));
 
-        Mail::to('support@grandisoffshoreheritage.co')->send(new AdminNotification(auth()->user()->fullname, $transfer->amount, 'Transfer', $transfer->hash));
+        Mail::to('support@grandisoffshoreheritage.com')->send(new AdminNotification(auth()->user()->fullname, $transfer->amount, 'Transfer', $transfer->hash));
 
         return redirect('/domestic-transfer')->with('message', 'Transfer submitted for approval');
     }

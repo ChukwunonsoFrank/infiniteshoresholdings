@@ -11,15 +11,21 @@ class ImageController extends Controller
 
     public function show($path)
     {
-        $filePath = 'public/' . $path;
+        $path = ltrim($path, '/');
 
-        if (!Storage::exists($filePath)) {
+        if ($path === '' || str_contains($path, '..')) {
             abort(404);
         }
 
-        $file = Storage::get($filePath);
-        $mimeType = Storage::mimeType($filePath);
+        $disk = Storage::disk('public');
 
-        return response($file, 200)->header('Content-Type', $mimeType);
+        if (! $disk->exists($path)) {
+            abort(404);
+        }
+
+        return response($disk->get($path), 200, [
+            'Content-Type' => $disk->mimeType($path) ?: 'application/octet-stream',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
     }
 }

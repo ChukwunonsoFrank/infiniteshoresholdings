@@ -36,7 +36,7 @@
 </head>
 <body>
 <header class="ish-header">
-    <div class="ish-top"><a href="mailto:support@grandisoffshoreheritage.co">support@grandisoffshoreheritage.co</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
+    <div class="ish-top"><a href="mailto:support@grandisoffshoreheritage.com">support@grandisoffshoreheritage.com</a><span> | </span><a href="tel:+15143125678">+1 (514) 312-5678</a></div>
     <div class="ish-nav">
         <a href="{{ route('home') }}" class="ish-logo"><img src="{{ asset('assets/img/logo-1.png') }}" alt="Grandis Offshore Heritage"></a>
         <button class="ish-menu" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>

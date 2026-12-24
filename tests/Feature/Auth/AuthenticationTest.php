@@ -65,7 +65,7 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/login');
-        $response->assertSessionHas('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.co');
+        $response->assertSessionHas('message', 'You need an online token to complete this transaction. Kindly reach out to support via chat or by email at support@grandisoffshoreheritage.com');
         $response->assertSessionMissing('login.pending_user_id');
         $this->assertSame('', $user->fresh()->otp_token);
         Mail::assertNothingSent();

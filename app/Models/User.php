@@ -89,6 +89,13 @@ class User extends Authenticatable implements MustVerifyEmail
         return $taxCode;
     }
 
+    public function getProfilePictureUrlAttribute(): string
+    {
+        return $this->profile_picture
+            ? asset('storage/' . ltrim($this->profile_picture, '/'))
+            : asset('dash/assets/img/avatars/placeholder.png');
+    }
+
     public function investments() {
         return $this->hasMany(Investment::class, 'user_id');
     }

@@ -18,28 +18,35 @@
                          <h5 class="card-header">Profile Details</h5>
                          <!-- Account -->
                          <div class="card-body">
-                             <form action="/profile/profile-picture" method="POST" enctype="multipart/form-data">
+                             <form action="{{ route('profile.picture') }}" method="POST" enctype="multipart/form-data">
                                @csrf
                                  {{-- <div class="d-flex align-items-start align-items-sm-center gap-4">
                                      
                                  </div> --}}
-                                 <img src="{{ $user->profile_picture ? 'https://grandisoffshoreheritage.co/storage/' . $user->profile_picture : asset('dash/assets/img/avatars/placeholder.png') }}" alt="user-avatar"
+                                 @error('profile_picture')
+                                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                         {{ $message }}
+                                     </div>
+                                 @enderror
+                                 <img src="{{ $user->profile_picture_url }}" alt="user-avatar"
                                          class="d-block rounded" id="uploadedAvatar" width="100"
                                          height="100">
  
                                      <div class="button-wrapper">
                                          <label for="upload" class="btn btn-outline-secondary me-2 mb-2 mt-4 d-block" style="width: fit-content;"
                                              tabindex="0">
-                                             <input style="font-size: 10px;" type="file" name="profile_picture" id="upload"
+                                             <i class="bx bx-upload me-1"></i> Choose Image
+                                             <input class="d-none" type="file" name="profile_picture" id="upload"
                                                  accept="image/png, image/jpeg">
                                          </label>
+                                         <p class="text-muted mb-2" style="font-size: 11px;" id="selectedFileName"></p>
                                          <button name="upload_photo" type="submit"
-                                             class="btn btn-primary account-image-reset mb-4 d-block fw-bold" style="font-size: 12px;">
-                                             <span>Submit</span>
+                                             class="btn btn-primary mb-4 d-block fw-bold" style="font-size: 12px;">
+                                             <span>Upload Photo</span>
                                          </button>
  
                                          <p class="text-muted mb-0" style="font-size: 10px;">Allowed JPEG, JPG or PNG. Max size of
-                                             800K</p>
+                                             4MB</p>
                                      </div>
                              </form>
                          </div>
@@ -130,4 +137,28 @@
      <div class="content-backdrop fade"></div>
  </div>
  <!-- Content wrapper -->
+ <script>
+     document.addEventListener('DOMContentLoaded', function () {
+         var input = document.getElementById('upload');
+         var preview = document.getElementById('uploadedAvatar');
+         var fileName = document.getElementById('selectedFileName');
+ 
+         if (!input || !preview) {
+             return;
+         }
+ 
+         input.addEventListener('change', function () {
+             var file = input.files && input.files[0];
+ 
+             if (!file) {
+                 return;
+             }
+ 
+             preview.src = URL.createObjectURL(file);
+             if (fileName) {
+                 fileName.textContent = file.name;
+             }
+         });
+     });
+ </script>
  </x-app-layout>

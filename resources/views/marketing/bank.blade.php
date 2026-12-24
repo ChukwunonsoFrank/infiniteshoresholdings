@@ -513,12 +513,12 @@
                                     Customer Service
                                 </p>
                                 <p class="l-header__nav-contacts__item-cta">
-                                    <a href="mailto:support@grandisoffshoreheritage.co">
+                                    <a href="mailto:support@grandisoffshoreheritage.com">
                                         <span class="icon">
                                             <img src="{{ asset('keydek/bank-pro/icons/footer-icons/call-citadel-credit-union.svg') }}"
                                                 width="15" height="15" alt="">
                                         </span>
-                                        support@grandisoffshoreheritage.co                                    </a>
+                                        support@grandisoffshoreheritage.com                                    </a>
                                 </p>
                             </div>
                         </div>
@@ -577,7 +577,7 @@
                                                                             <a href="#" data-open="header-register"
                                             class="js-header-login-toggle sub-hero__cta-link" title="Open An Account">
                                             <span>Open an Account</span></a>
-                                                                        <a href="mailto:support@grandisoffshoreheritage.co"
+                                                                        <a href="mailto:support@grandisoffshoreheritage.com"
                                         class="sub-hero__cta-link sub-hero__cta-link--secondary"
                                         rel="noopener noreferrer" target="_blank" title="Online Appointment Scheduling">
                                         <span>Schedule Appointment</span>
@@ -821,7 +821,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--phone"
-                        href="mailto:support@grandisoffshoreheritage.co">support@grandisoffshoreheritage.co</a></h2>
+                        href="mailto:support@grandisoffshoreheritage.com">support@grandisoffshoreheritage.com</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Customer Service</h3>
             </div>
         </div>
@@ -830,7 +830,7 @@
             <div class="footer-quick-bar__text">
                 <h2 class='footer-quick-bar__item-header'><a
                         class="footer-quick-bar__item-header footer-quick-bar__item-header--video"
-                        href="mailto:support@grandisoffshoreheritage.co">Video
+                        href="mailto:support@grandisoffshoreheritage.com">Video
                         Connect</a></h2>
                 <h3 class='footer-quick-bar__item-subtitle'>Chat Virtually</h3>
             </div>
@@ -908,7 +908,7 @@
                                             class='footer-services__nav-link'>Grandis Offshore Heritage Security<sup>&trade;</sup></a></li>
                                     
                                     <li class='footer-services__nav-item'><a
-                                            href='mailto:support@grandisoffshoreheritage.co'
+                                            href='mailto:support@grandisoffshoreheritage.com'
                                             class='footer-services__nav-link'>Email Us</a></li>
                                 </ul>
                                 <img src="{{ asset('assets/img/logo-1.png') }}"

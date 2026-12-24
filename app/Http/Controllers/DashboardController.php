@@ -22,12 +22,15 @@ class DashboardController extends Controller
             return redirect('/login')->with('message', 'Your account has been suspended. Kindly reach out to support');
         }
         
-        $deposits = Deposit::where('user_id', $user->id)->latest()->get();
-        $transfers = Transfer::where('user_id', $user->id)->latest()->get();
+        $transactions = Deposit::where('user_id', $user->id)
+            ->latest()
+            ->get()
+            ->concat(Transfer::where('user_id', $user->id)->latest()->get())
+            ->sortByDesc('created_at')
+            ->values();
 
         return view('dashboard', [
-            'deposits' => $deposits,
-            'transfers' => $transfers,
+            'transactions' => $transactions,
         ]);
     }
 }
